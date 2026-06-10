@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIERDE EL QUE SE RINDE · Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --red:#dc2626;--red2:#b91c1c;--red-glow:rgba(220,38,38,0.15);
+  --green:#16a34a;--green-glow:rgba(22,163,74,0.15);
+  --amber:#d97706;--blue:#2563eb;
+  --bg:#07070b;--bg2:#0d0d14;--bg3:#13131c;--bg4:#191924;--bg5:#1f1f2e;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.10);--border3:rgba(255,255,255,0.15);
+  --txt:#f0ece4;--txt2:#8a8a9c;--txt3:#48485a;
+  --r:14px;--rs:8px;
+  --font:'Outfit',sans-serif;
+  --display:'Bebas Neue',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);display:flex;min-height:100vh;overflow-x:hidden}
+
+/* ── SIDEBAR ── */
+.sidebar{width:220px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;transition:transform 0.25s cubic-bezier(.4,0,.2,1)}
+
+.logo{display:flex;align-items:center;gap:11px;padding:22px 18px 20px;border-bottom:1px solid var(--border)}
+.logo-shield{width:34px;height:34px;background:var(--red);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex-shrink:0;box-shadow:0 0 16px rgba(220,38,38,0.35)}
+.logo-text{display:flex;flex-direction:column;line-height:1}
+.logo-main{font-family:var(--display);font-size:13px;letter-spacing:2.5px;color:var(--txt)}
+.logo-sub{font-size:9px;color:var(--red);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+
+.nav-section{padding:16px 0 6px}
+.nav-label{font-size:9px;color:var(--txt3);letter-spacing:2px;text-transform:uppercase;padding:0 16px 8px;font-weight:600}
+.nav-link{display:flex;align-items:center;gap:10px;padding:9px 16px;font-size:13px;font-weight:500;color:var(--txt2);border-left:2px solid transparent;cursor:pointer;transition:all 0.15s;text-decoration:none;position:relative}
+.nav-link:hover{background:var(--bg3);color:var(--txt)}
+.nav-link.active{color:var(--red);border-left-color:var(--red);background:rgba(220,38,38,0.06)}
+.nav-link i{width:15px;text-align:center;font-size:12px}
+
+.sidebar-bottom{margin-top:auto;padding:16px;border-top:1px solid var(--border)}
+.user-pill{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg3);border-radius:10px;margin-bottom:10px;border:1px solid var(--border)}
+.user-avatar{width:32px;height:32px;background:linear-gradient(135deg,var(--red),#7c0000);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0}
+.user-name{font-size:12px;font-weight:600;color:var(--txt);display:block}
+.user-firm{font-size:10px;color:var(--txt3);display:block;margin-top:1px}
+.trial-pill{background:rgba(217,119,6,0.1);border:1px solid rgba(217,119,6,0.2);border-radius:8px;padding:7px 12px;font-size:11px;color:var(--amber);text-align:center;margin-bottom:8px}
+.btn-upgrade{width:100%;padding:9px;background:var(--red);border:none;border-radius:8px;color:#fff;font-family:var(--font);font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;letter-spacing:0.5px}
+.btn-upgrade:hover{background:var(--red2);box-shadow:0 4px 16px rgba(220,38,38,0.3)}
+.btn-logout{width:100%;padding:7px;background:transparent;border:1px solid var(--border2);border-radius:8px;color:var(--txt3);font-family:var(--font);font-size:11px;cursor:pointer;margin-top:6px;transition:all 0.2s}
+.btn-logout:hover{background:var(--bg3);color:var(--txt2)}
+
+/* ── MAIN ── */
+.main{margin-left:220px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 28px;height:58px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.hamburger{display:none;background:none;border:none;color:var(--txt2);font-size:16px;cursor:pointer;padding:6px}
+.page-title{font-family:var(--display);font-size:18px;letter-spacing:2px;color:var(--txt)}
+.page-sub{font-size:11px;color:var(--txt3);margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.live-badge{display:flex;align-items:center;gap:5px;background:rgba(22,163,74,0.08);border:1px solid rgba(22,163,74,0.18);border-radius:20px;padding:5px 12px;font-size:11px;color:var(--green);font-weight:600;letter-spacing:0.5px}
+.live-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(22,163,74,0.4)}50%{opacity:0.6;box-shadow:0 0 0 5px rgba(22,163,74,0)}}
+.clock{font-family:var(--mono);font-size:12px;color:var(--txt3)}
+
+/* ── CONTENT ── */
+.content{padding:24px 28px 48px;flex:1}
+.panel{display:none}.panel.active{display:block}
+
+/* ── KPI ROW ── */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;display:flex;align-items:center;gap:14px;transition:border-color 0.2s}
+.kpi-card:hover{border-color:var(--border2)}
+.kpi-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.kpi-icon.g{background:rgba(22,163,74,0.1);color:var(--green)}
+.kpi-icon.r{background:rgba(220,38,38,0.1);color:var(--red)}
+.kpi-icon.b{background:rgba(37,99,235,0.1);color:var(--blue)}
+.kpi-icon.a{background:rgba(217,119,6,0.1);color:var(--amber)}
+.kpi-label{font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:5px;font-weight:600}
+.kpi-value{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--txt);display:block;line-height:1}
+.kpi-value.pos{color:var(--green)}.kpi-value.neg{color:var(--red)}
+.kpi-note{font-size:10px;color:var(--txt3);display:block;margin-top:4px}
+
+/* ── RISK CARD ── */
+.risk-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px 22px;margin-bottom:18px}
+.risk-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.risk-title{font-size:13px;font-weight:700;color:var(--txt);margin-bottom:4px}
+.risk-desc{font-size:11px;color:var(--txt3);max-width:480px;line-height:1.6}
+.risk-pct{font-family:var(--mono);font-size:28px;font-weight:700}
+.risk-track{background:var(--bg4);border-radius:6px;height:10px;overflow:hidden;margin-bottom:8px}
+.risk-fill{height:100%;border-radius:6px;transition:width 0.8s cubic-bezier(.4,0,.2,1)}
+.risk-fill.safe{background:linear-gradient(90deg,var(--green),#22c55e)}
+.risk-fill.warn{background:linear-gradient(90deg,var(--amber),#fbbf24)}
+.risk-fill.danger{background:linear-gradient(90deg,var(--red),#f87171)}
+.risk-footer{display:flex;justify-content:space-between;font-size:11px;color:var(--txt3)}
+
+/* ── 2 COL ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px}
+.card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.card-title{font-size:13px;font-weight:700;color:var(--txt);margin-bottom:3px}
+.card-sub{font-size:11px;color:var(--txt3)}
+.card-icon{font-size:14px;color:var(--txt3)}
+
+/* ── SLIDER ── */
+.slider-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px}
+.slider-label{color:var(--txt2)}
+.slider-value{font-family:var(--mono);font-weight:700;color:var(--red)}
+input[type=range]{-webkit-appearance:none;width:100%;height:4px;background:var(--bg4);border-radius:4px;outline:none;cursor:pointer;margin-bottom:5px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--red);border-radius:50%;border:2px solid var(--bg2);cursor:pointer;box-shadow:0 0 8px rgba(220,38,38,0.4)}
+.slider-stops{display:flex;justify-content:space-between;font-size:9px;color:var(--txt3);margin-bottom:16px}
+
+/* ── STAT GRID ── */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.stat-item{background:var(--bg3);border-radius:8px;padding:10px 12px;border:1px solid var(--border)}
+.stat-label{font-size:9px;color:var(--txt3);text-transform:uppercase;letter-spacing:0.8px;display:block;margin-bottom:4px;font-weight:600}
+.stat-value{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--txt);display:block}
+.stat-value.r{color:var(--red)}.stat-value.a{color:var(--amber)}.stat-value.g{color:var(--green)}
+
+/* ── ACTIONS ── */
+.action-row{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:8px;border:none;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;transition:all 0.18s}
+.btn-danger{background:rgba(220,38,38,0.1);color:var(--red);border:1px solid rgba(220,38,38,0.2)}.btn-danger:hover{background:rgba(220,38,38,0.2)}
+.btn-ghost{background:transparent;color:var(--txt2);border:1px solid var(--border2)}.btn-ghost:hover{background:var(--bg3);color:var(--txt)}
+.btn-primary{background:var(--red);color:#fff}.btn-primary:hover{background:var(--red2);box-shadow:0 4px 12px rgba(220,38,38,0.3)}
+.btn-full{width:100%;justify-content:center}
+
+/* ── INFO LIST ── */
+.info-list{display:flex;flex-direction:column;gap:0}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px}
+.info-row:last-child{border-bottom:none}
+.info-key{color:var(--txt2);display:flex;align-items:center;gap:7px}
+.info-key i{width:13px;text-align:center;color:var(--txt3);font-size:11px}
+.info-val{font-weight:600;color:var(--txt)}.info-val.g{color:var(--green)}.info-val.r{color:var(--red)}
+.status-badge{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;background:rgba(22,163,74,0.1);color:var(--green);border:1px solid rgba(22,163,74,0.2)}
+
+/* ── BLOCKED BAR ── */
+.blocked-bar{display:none;align-items:center;gap:14px;background:rgba(220,38,38,0.06);border:1px solid rgba(220,38,38,0.2);border-radius:var(--r);padding:14px 18px;margin-bottom:18px}
+.blocked-bar.show{display:flex}
+.blocked-icon{font-size:20px;color:var(--red)}
+.blocked-title{font-size:13px;font-weight:700;color:var(--red);display:block;margin-bottom:2px}
+.blocked-sub{font-size:11px;color:var(--txt3)}
+
+/* ── BANNER ── */
+.banner{position:relative;border-radius:var(--r);overflow:hidden;height:140px;margin-top:2px}
+.banner img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.5)}
+.banner-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.3) 100%)}
+.banner-content{position:absolute;inset:0;padding:22px 28px;display:flex;flex-direction:column;justify-content:center}
+.banner-quote{font-family:var(--display);font-size:20px;color:#fff;letter-spacing:1.5px}
+.banner-quote-red{font-family:var(--display);font-size:20px;color:var(--red);letter-spacing:1.5px}
+
+/* ── HISTORIAL ── */
+.hist-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.hist-kpi-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px}
+.hist-kpi-label{font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;font-weight:600}
+.hist-kpi-value{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--txt)}
+.hist-kpi-value.g{color:var(--green)}.hist-kpi-value.r{color:var(--red)}
+
+/* ── CALENDAR ── */
+.calendar-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:18px}
+.calendar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.calendar-title{font-size:14px;font-weight:700;color:var(--txt)}
+.calendar-nav{display:flex;align-items:center;gap:10px}
+.cal-btn{background:var(--bg3);border:1px solid var(--border2);border-radius:6px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--txt2);font-size:11px;transition:all 0.15s}
+.cal-btn:hover{background:var(--bg4);color:var(--txt)}
+.cal-month{font-family:var(--mono);font-size:12px;color:var(--txt);font-weight:600;min-width:110px;text-align:center}
+.cal-legend{display:flex;gap:16px;align-items:center}
+.cal-leg-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--txt2)}
+.cal-leg-dot{width:10px;height:10px;border-radius:3px}
+.cal-leg-dot.g{background:var(--green)}.cal-leg-dot.r{background:var(--red)}.cal-leg-dot.n{background:var(--bg4);border:1px solid var(--border2)}
+
+.calendar-days-header{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.cal-day-name{text-align:center;font-size:10px;color:var(--txt3);font-weight:600;letter-spacing:0.5px;padding:4px 0}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-day{border-radius:8px;padding:7px 6px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;cursor:default;transition:border 0.15s;border:1px solid transparent;position:relative}
+.cal-day.empty{background:transparent}
+.cal-day.inactive{background:var(--bg3);border-color:var(--border)}
+.cal-day.win{background:rgba(22,163,74,0.1);border-color:rgba(22,163,74,0.25)}
+.cal-day.loss{background:rgba(220,38,38,0.08);border-color:rgba(220,38,38,0.2)}
+.cal-day.neutral{background:var(--bg3);border-color:var(--border)}
+.cal-day:not(.empty):not(.inactive):hover{border-color:var(--border3);transform:scale(1.02)}
+.cal-day-num{font-size:10px;font-weight:700;color:var(--txt2)}
+.cal-day.win .cal-day-num{color:var(--green)}
+.cal-day.loss .cal-day-num{color:var(--red)}
+.cal-day-pnl{font-family:var(--mono);font-size:10px;font-weight:700;line-height:1}
+.cal-day.win .cal-day-pnl{color:var(--green)}
+.cal-day.loss .cal-day-pnl{color:var(--red)}
+.cal-day-today{position:absolute;top:4px;right:5px;width:5px;height:5px;background:var(--red);border-radius:50%}
+
+/* ── BAR CHART ── */
+.chart-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:18px}
+.chart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.chart-title{font-size:13px;font-weight:700;color:var(--txt)}
+.chart-sub{font-size:11px;color:var(--txt3);margin-top:2px}
+.chart-legend{display:flex;gap:14px}
+.chart-leg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--txt2)}
+.chart-leg-dot{width:8px;height:8px;border-radius:2px}
+.chart-leg-dot.g{background:var(--green)}.chart-leg-dot.r{background:var(--red)}
+.chart-bars{display:flex;align-items:flex-end;gap:5px;height:110px;padding-bottom:24px;position:relative}
+.chart-bars::after{content:'';position:absolute;bottom:24px;left:0;right:0;height:1px;background:var(--border)}
+.chart-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.chart-bar{width:100%;border-radius:4px 4px 0 0;min-height:3px;transition:opacity 0.2s}
+.chart-bar:hover{opacity:0.8}
+.chart-bar.g{background:linear-gradient(180deg,#22c55e,var(--green))}
+.chart-bar.r{background:linear-gradient(180deg,#f87171,var(--red))}
+.chart-label{font-size:9px;color:var(--txt3);font-family:var(--mono)}
+
+/* ── TRADE TABLE ── */
+.trade-table-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.table-header-row{display:grid;grid-template-columns:80px 1fr 60px 90px 90px 70px;gap:8px;padding:10px 18px;background:var(--bg3);font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:0.8px;font-weight:600}
+.table-row{display:grid;grid-template-columns:80px 1fr 60px 90px 90px 70px;gap:8px;padding:11px 18px;border-bottom:1px solid var(--border);font-size:12px;align-items:center;transition:background 0.12s}
+.table-row:last-child{border-bottom:none}
+.table-row:hover{background:var(--bg3)}
+.td-date{font-family:var(--mono);font-size:10px;color:var(--txt3)}
+.td-pair{font-weight:700;color:var(--txt)}
+.td-dir{font-size:10px;font-weight:700;padding:3px 8px;border-radius:5px;display:inline-block;text-align:center}
+.td-dir.buy{background:rgba(22,163,74,0.12);color:var(--green)}.td-dir.sell{background:rgba(220,38,38,0.12);color:var(--red)}
+.td-pnl{font-family:var(--mono);font-weight:700}.td-pnl.pos{color:var(--green)}.td-pnl.neg{color:var(--red)}
+.td-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;display:inline-block}
+.td-badge.win{background:rgba(22,163,74,0.1);color:var(--green);border:1px solid rgba(22,163,74,0.2)}
+.td-badge.loss{background:rgba(220,38,38,0.1);color:var(--red);border:1px solid rgba(220,38,38,0.2)}
+
+/* ── PLAN ── */
+.plan-hero{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:24px 28px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;background-image:linear-gradient(135deg,var(--bg2) 0%,var(--bg3) 100%);position:relative;overflow:hidden}
+.plan-hero::before{content:'PIERDE EL QUE SE RINDE';position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-family:var(--display);font-size:80px;color:rgba(220,38,38,0.04);letter-spacing:4px;pointer-events:none;white-space:nowrap}
+.plan-hero-tag{font-size:10px;letter-spacing:2.5px;color:var(--red);text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.plan-hero h2{font-family:var(--display);font-size:30px;letter-spacing:2px;color:var(--txt);margin-bottom:4px}
+.plan-hero p{font-size:12px;color:var(--txt3)}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.plan-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px}
+.plan-card.accent-g{border-top:3px solid var(--green)}.plan-card.accent-r{border-top:3px solid var(--red)}
+.plan-card.accent-b{border-top:3px solid var(--blue)}.plan-card.accent-a{border-top:3px solid var(--amber)}
+.plan-card-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;margin-bottom:14px}
+.plan-card-icon.g{background:rgba(22,163,74,0.12);color:var(--green)}.plan-card-icon.r{background:rgba(220,38,38,0.12);color:var(--red)}
+.plan-card-icon.b{background:rgba(37,99,235,0.12);color:var(--blue)}.plan-card-icon.a{background:rgba(217,119,6,0.12);color:var(--amber)}
+.plan-card-title{font-size:13px;font-weight:700;color:var(--txt);margin-bottom:14px}
+.plan-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--txt2)}
+.plan-row:last-child{border-bottom:none}
+.plan-mono{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--txt)}
+.plan-mono.g{color:var(--green)}.plan-mono.r{color:var(--red)}.plan-mono.a{color:var(--amber)}
+.checklist-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px}
+.checklist-title{font-size:13px;font-weight:700;color:var(--txt);display:flex;align-items:center;gap:9px;margin-bottom:18px}
+.checklist-title i{color:var(--amber)}
+.checklist-list{display:flex;flex-direction:column;gap:0}
+.check-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.check-row:last-child{border-bottom:none}
+.check-row input{width:15px;height:15px;accent-color:var(--green);cursor:pointer;flex-shrink:0}
+.check-row span{font-size:12px;color:var(--txt2);line-height:1.5}
+.check-row:has(input:checked) span{color:var(--txt3);text-decoration:line-through}
+
+/* ── CONEXION ── */
+.step-list{display:flex;flex-direction:column;gap:0}
+.step-item{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);align-items:start}
+.step-item:last-child{border-bottom:none}
+.step-num{width:34px;height:34px;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:15px;color:var(--red)}
+.step-title{font-size:13px;font-weight:700;color:var(--txt);margin-bottom:4px}
+.step-desc{font-size:12px;color:var(--txt2);line-height:1.6}
+.step-desc a{color:var(--red);text-decoration:none}.step-desc a:hover{text-decoration:underline}
+.form-group{margin-bottom:14px}
+.form-label{font-size:10px;font-weight:700;color:var(--txt2);text-transform:uppercase;letter-spacing:0.8px;display:block;margin-bottom:6px}
+.form-input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:10px 14px;color:var(--txt);font-size:13px;font-family:var(--font);outline:none;transition:border-color 0.2s}
+.form-input:focus{border-color:var(--red)}.form-input::placeholder{color:var(--txt3)}
+.input-wrap{position:relative}
+.eye-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--txt3);cursor:pointer;font-size:13px;padding:4px}
+.eye-btn:hover{color:var(--txt)}
+.sec-note{font-size:11px;color:var(--txt3);margin-top:12px;display:flex;align-items:center;gap:6px}
+.sec-note i{color:var(--green)}
+
+/* ── ALERTAS ── */
+.toggle-list{display:flex;flex-direction:column;gap:0}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
+.toggle-row:last-child{border-bottom:none}
+.toggle-name{font-size:12px;font-weight:600;color:var(--txt);display:block;margin-bottom:2px}
+.toggle-desc{font-size:11px;color:var(--txt3);display:block}
+.switch{position:relative;display:inline-block;width:38px;height:20px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.sw{position:absolute;cursor:pointer;inset:0;background:var(--bg4);border-radius:20px;transition:0.25s}
+.sw::before{content:'';position:absolute;height:14px;width:14px;left:3px;bottom:3px;background:var(--txt3);border-radius:50%;transition:0.25s}
+.switch input:checked + .sw{background:var(--green)}.switch input:checked + .sw::before{transform:translateX(18px);background:#fff}
+.rules-list{display:flex;flex-direction:column;gap:0}
+.rule-row{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
+.rule-row:last-child{border-bottom:none}
+.rule-row i{color:var(--green);font-size:13px;flex-shrink:0;margin-top:1px}
+.rule-name{font-size:12px;font-weight:600;color:var(--txt);display:block;margin-bottom:2px}
+.rule-desc{font-size:11px;color:var(--txt3);display:block}
+
+/* ── SUSCRIPCION ── */
+.subs-plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.plan-box{border:1px solid var(--border2);border-radius:var(--r);padding:24px;position:relative;transition:border-color 0.2s}
+.plan-box:hover{border-color:var(--border3)}
+.plan-box.featured{border:2px solid var(--red)}
+.plan-featured-label{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:3px 14px;border-radius:20px;white-space:nowrap;letter-spacing:0.5px}
+.plan-tier{font-size:10px;letter-spacing:2px;color:var(--txt3);text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.plan-price{font-family:var(--display);font-size:44px;color:var(--txt);letter-spacing:1px;margin-bottom:2px}
+.plan-price span{font-family:var(--font);font-size:16px;color:var(--txt3);font-weight:400}
+.plan-desc{font-size:12px;color:var(--txt3);margin-bottom:18px}
+
+/* ── LOCKSCREEN ── */
+#lockscreen{display:none;position:fixed;inset:0;z-index:9999;background:#000;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+@keyframes shield-pulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0.4)}50%{box-shadow:0 0 0 20px rgba(220,38,38,0)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .kpi-row{grid-template-columns:1fr 1fr}
+  .two-col,.plan-grid{grid-template-columns:1fr}
+  .hist-kpi{grid-template-columns:1fr 1fr}
+  .hamburger{display:flex}
+}
+@media(max-width:600px){
+  .kpi-row,.hist-kpi{grid-template-columns:1fr 1fr}
+  .content{padding:16px 16px 40px}
+  .topbar{padding:0 16px}
+  .subs-plans{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LOCKSCREEN -->
+<div id="lockscreen">
+  <canvas id="lc" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+  <div style="position:relative;z-index:2;padding:40px;max-width:480px">
+    <div style="width:84px;height:84px;border-radius:50%;background:rgba(220,38,38,0.12);border:1px solid rgba(220,38,38,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:34px;color:#dc2626;animation:shield-pulse 2s infinite">
+      <i class="fa-solid fa-shield-halved"></i>
+    </div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:42px;color:#fff;letter-spacing:5px;margin-bottom:6px">CUENTA BLOQUEADA</div>
+    <div style="font-size:13px;color:#666;margin-bottom:28px">Límite de pérdida diaria alcanzado</div>
+    <div style="font-size:10px;letter-spacing:2px;color:#444;text-transform:uppercase;margin-bottom:8px">Tiempo restante</div>
+    <div id="lcd" style="font-family:'JetBrains Mono',monospace;font-size:52px;font-weight:700;color:#dc2626;margin-bottom:24px;letter-spacing:5px">05:00:00</div>
+    <div style="font-size:15px;color:#aaa;font-style:italic;line-height:1.8;margin-bottom:22px">"Pierde el que se rinde,<br>no el que sigue intentando."</div>
+    <div style="font-size:11px;color:#444;border:1px solid #1a1a1a;border-radius:10px;padding:10px 18px;display:inline-block"><i class="fa-solid fa-lock" style="color:#dc2626;margin-right:6px"></i>Activo en todos tus dispositivos · No manipulable</div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="logo">
+    <div class="logo-shield"><i class="fa-solid fa-shield-halved"></i></div>
+    <div class="logo-text">
+      <span class="logo-main">PIERDE EL QUE</span>
+      <span class="logo-sub">se rinde</span>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Principal</div>
+    <a class="nav-link active" onclick="setPanel('dashboard',this)"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+    <a class="nav-link" onclick="setPanel('historial',this)"><i class="fa-solid fa-calendar-days"></i><span>Historial</span></a>
+    <a class="nav-link" onclick="setPanel('plan',this)"><i class="fa-solid fa-book-open"></i><span>Plan de Trading</span></a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Cuenta</div>
+    <a class="nav-link" onclick="setPanel('conexion',this)"><i class="fa-solid fa-plug"></i><span>Conexión MT5</span></a>
+    <a class="nav-link" onclick="setPanel('alertas',this)"><i class="fa-solid fa-bell"></i><span>Alertas</span></a>
+    
+  </div>
+
+  <div class="sidebar-bottom">
+    <div class="user-pill">
+      <div class="user-avatar" id="u-av">M</div>
+      <div><span class="user-name" id="u-name">Maycol</span><span class="user-firm" id="u-firm">FundingPips · Starter</span></div>
+    </div>
+    
+    
+    <button class="btn-logout" onclick="logout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar sesión</button>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+      <div><div class="page-title" id="page-title">Dashboard</div><div class="page-sub" id="page-sub">Protección activa · NYSE Open Session</div></div>
+    </div>
+    <div class="topbar-right">
+      <div class="live-badge"><div class="live-dot"></div>En vivo</div>
+      <div class="clock" id="clk">--:--:--</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ══════════ DASHBOARD ══════════ -->
+    <div class="panel active" id="p-dashboard">
+      <div class="kpi-row">
+        <div class="kpi-card"><div class="kpi-icon g"><i class="fa-solid fa-wallet"></i></div><div><span class="kpi-label">Balance</span><span class="kpi-value">$5,000</span><span class="kpi-note">Cuenta fondeada</span></div></div>
+        <div class="kpi-card"><div class="kpi-icon b"><i class="fa-solid fa-arrow-trend-up"></i></div><div><span class="kpi-label">Equity</span><span class="kpi-value pos" id="k-eq">$4,970</span><span class="kpi-note">Tiempo real</span></div></div>
+        <div class="kpi-card"><div class="kpi-icon r"><i class="fa-solid fa-calendar-day"></i></div><div><span class="kpi-label">P&L hoy</span><span class="kpi-value neg" id="k-pnl">-$30</span><span class="kpi-note" id="k-pct">-0.60%</span></div></div>
+        <div class="kpi-card"><div class="kpi-icon a"><i class="fa-solid fa-crosshairs"></i></div><div><span class="kpi-label">Límite diario</span><span class="kpi-value neg" id="k-lim">$50</span><span class="kpi-note" id="k-lpct">1.0% configurado</span></div></div>
+      </div>
+
+      <div class="risk-card">
+        <div class="risk-header">
+          <div>
+            <div class="risk-title">Riesgo diario consumido</div>
+            <div class="risk-desc">Bloqueo automático de 5 horas al 100% — activo en todos los dispositivos sin posibilidad de manipulación</div>
+          </div>
+          <div class="risk-pct" id="rpct" style="color:var(--amber)">60%</div>
+        </div>
+        <div class="risk-track"><div class="risk-fill warn" id="rfill" style="width:60%"></div></div>
+        <div class="risk-footer"><span id="r-used">$30 usados de $50 límite</span><span id="r-rest">$20 restantes</span></div>
+      </div>
+
+      <div class="blocked-bar" id="blk-bar">
+        <i class="fa-solid fa-lock blocked-icon"></i>
+        <div><span class="blocked-title">Cuenta bloqueada · Límite alcanzado</span><span class="blocked-sub">Posiciones cerradas. Bloqueado por 5 horas en todos los dispositivos.</span></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div><div class="card-title">Ajustar límite de pérdida</div><div class="card-sub">Configura tu máximo diario</div></div>
+            <i class="card-icon fa-solid fa-sliders"></i>
+          </div>
+          <div>
+            <div class="slider-row"><span class="slider-label">Porcentaje máximo</span><span class="slider-value" id="sl-v">1.0%</span></div>
+            <input type="range" min="0.5" max="3" step="0.5" value="1" id="lim-sl">
+            <div class="slider-stops"><span>0.5%</span><span>1%</span><span>1.5%</span><span>2%</span><span>2.5%</span><span>3%</span></div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-item"><span class="stat-label">En USD</span><span class="stat-value r" id="sl-usd">$50</span></div>
+            <div class="stat-item"><span class="stat-label">Restante</span><span class="stat-value" id="sl-rest">$20</span></div>
+            <div class="stat-item"><span class="stat-label">Bloqueo</span><span class="stat-value a">5 hrs</span></div>
+          </div>
+          <div class="action-row">
+            <button class="btn btn-danger" onclick="triggerBlock()"><i class="fa-solid fa-lock"></i> Simular bloqueo</button>
+            <button class="btn btn-ghost" onclick="resetDemo()"><i class="fa-solid fa-rotate-left"></i> Resetear</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div><div class="card-title">Estado de cuenta</div><div class="card-sub">FundingPips · MT5</div></div>
+            <span class="status-badge">Activa</span>
+          </div>
+          <div class="info-list">
+            <div class="info-row"><span class="info-key"><i class="fa-solid fa-building-columns"></i>Firma</span><span class="info-val">FundingPips</span></div>
+            <div class="info-row"><span class="info-key"><i class="fa-solid fa-coins"></i>Tamaño cuenta</span><span class="info-val">$5,000</span></div>
+            <div class="info-row"><span class="info-key"><i class="fa-solid fa-clock"></i>Sesión activa</span><span class="info-val">NYSE Open</span></div>
+            <div class="info-row"><span class="info-key"><i class="fa-solid fa-hourglass-half"></i>Ventana</span><span class="info-val">9:00–10:30 ET</span></div>
+            <div class="info-row"><span class="info-key"><i class="fa-solid fa-shield"></i>Bloqueo</span><span class="info-val g">5 hrs · Auto</span></div>
+            <div class="info-row"><span class="info-key"><i class="fa-solid fa-mobile-screen"></i>Multi-dispositivo</span><span class="info-val g">Protegido</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="banner">
+        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&q=80" alt="Trading">
+        <div class="banner-overlay"></div>
+        <div class="banner-content">
+          <div class="banner-quote">"Pierde el que se rinde</div>
+          <div class="banner-quote-red">no el que sigue intentando."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ HISTORIAL ══════════ -->
+    <div class="panel" id="p-historial">
+
+      <div class="hist-kpi">
+        <div class="hist-kpi-card"><div class="hist-kpi-label">Días ganadores</div><div class="hist-kpi-value g" id="h-wins">8</div></div>
+        <div class="hist-kpi-card"><div class="hist-kpi-label">Días perdedores</div><div class="hist-kpi-value r" id="h-losses">4</div></div>
+        <div class="hist-kpi-card"><div class="hist-kpi-label">Win rate</div><div class="hist-kpi-value" id="h-wr">67%</div></div>
+        <div class="hist-kpi-card"><div class="hist-kpi-label">P&L total (mes)</div><div class="hist-kpi-value g" id="h-total">+$312</div></div>
+      </div>
+
+      <!-- CALENDAR -->
+      <div class="calendar-wrap">
+        <div class="calendar-header">
+          <div>
+            <div class="calendar-title">Calendario de operaciones</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px">
+            <div class="cal-legend">
+              <div class="cal-leg-item"><div class="cal-leg-dot g"></div>Ganancia</div>
+              <div class="cal-leg-item"><div class="cal-leg-dot r"></div>Pérdida</div>
+              <div class="cal-leg-item"><div class="cal-leg-dot n"></div>Sin operar</div>
+            </div>
+            <div class="calendar-nav">
+              <div class="cal-btn" onclick="prevMonth()"><i class="fa-solid fa-chevron-left"></i></div>
+              <div class="cal-month" id="cal-month-label">Junio 2026</div>
+              <div class="cal-btn" onclick="nextMonth()"><i class="fa-solid fa-chevron-right"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="calendar-days-header">
+          <div class="cal-day-name">Dom</div>
+          <div class="cal-day-name">Lun</div>
+          <div class="cal-day-name">Mar</div>
+          <div class="cal-day-name">Mié</div>
+          <div class="cal-day-name">Jue</div>
+          <div class="cal-day-name">Vie</div>
+          <div class="cal-day-name">Sáb</div>
+        </div>
+        <div class="calendar-grid" id="cal-grid"></div>
+      </div>
+
+      <!-- BAR CHART -->
+      <div class="chart-wrap">
+        <div class="chart-header">
+          <div><div class="chart-title">P&L por sesión</div><div class="chart-sub">Últimas 12 sesiones NYSE Open</div></div>
+          <div class="chart-legend">
+            <span class="chart-leg"><span class="chart-leg-dot g"></span>Ganancia</span>
+            <span class="chart-leg"><span class="chart-leg-dot r"></span>Pérdida</span>
+          </div>
+        </div>
+        <div class="chart-bars" id="chart-bars"></div>
+      </div>
+
+      <!-- TRADE TABLE -->
+      <div class="trade-table-wrap">
+        <div class="table-header-row"><span>Fecha</span><span>Par</span><span>Dir.</span><span>P&L</span><span>% Balance</span><span>Estado</span></div>
+        <div id="tbody"></div>
+      </div>
+    </div>
+
+    <!-- ══════════ PLAN ══════════ -->
+    <div class="panel" id="p-plan">
+      <div class="plan-hero">
+        <div class="ph-left">
+          <div class="plan-hero-tag">Sistema · ICT / SMC</div>
+          <h2>Plan de Trading</h2>
+          <p>NYSE Open Session · FundingPips · Protección automática activa</p>
+        </div>
+        <div><button class="btn btn-ghost" onclick="resetChecklist()"><i class="fa-solid fa-rotate-left"></i> Limpiar checklist</button></div>
+      </div>
+      <div class="plan-grid">
+        <div class="plan-card accent-g">
+          <div class="plan-card-icon g"><i class="fa-solid fa-clock"></i></div>
+          <div class="plan-card-title">Sesión de Trading</div>
+          <div class="plan-row"><span>Preparación</span><span class="plan-mono">9:00 AM ET</span></div>
+          <div class="plan-row"><span>Entrada habilitada</span><span class="plan-mono g">9:30 AM ET</span></div>
+          <div class="plan-row"><span>Cierre de posiciones</span><span class="plan-mono r">11:00 AM ET</span></div>
+          <div class="plan-row"><span>Ventana total</span><span class="plan-mono">1.5 horas</span></div>
+          <div class="plan-row"><span>Fuera de ventana</span><span class="plan-mono a">Sin operar</span></div>
+        </div>
+        <div class="plan-card accent-r">
+          <div class="plan-card-icon r"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="plan-card-title">Gestión de Riesgo</div>
+          <div class="plan-row"><span>Riesgo por operación</span><span class="plan-mono">0–0.5%</span></div>
+          <div class="plan-row"><span>Pérdida máxima diaria</span><span class="plan-mono r">1.0%</span></div>
+          <div class="plan-row"><span>Bloqueo automático</span><span class="plan-mono r">5 horas</span></div>
+          <div class="plan-row"><span>3 pérdidas seguidas</span><span class="plan-mono a">Stop día</span></div>
+          <div class="plan-row"><span>3 días rojos</span><span class="plan-mono a">Descanso</span></div>
+        </div>
+        <div class="plan-card accent-b">
+          <div class="plan-card-icon b"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+          <div class="plan-card-title">Criterios ICT / SMC</div>
+          <div class="plan-row"><span>Reacción en POI / OB</span><span class="plan-mono g">Requerido</span></div>
+          <div class="plan-row"><span>Barrido de liquidez</span><span class="plan-mono g">Requerido</span></div>
+          <div class="plan-row"><span>FVG confirmado</span><span class="plan-mono g">Requerido</span></div>
+          <div class="plan-row"><span>CHoCH o BOS</span><span class="plan-mono g">Requerido</span></div>
+          <div class="plan-row"><span>Sin confluencia</span><span class="plan-mono r">Sin trade</span></div>
+        </div>
+        <div class="plan-card accent-a">
+          <div class="plan-card-icon a"><i class="fa-solid fa-brain"></i></div>
+          <div class="plan-card-title">Reglas Psicológicas</div>
+          <div class="plan-row"><span>Operar sin emociones</span><span class="plan-mono g">Siempre</span></div>
+          <div class="plan-row"><span>No vengar pérdidas</span><span class="plan-mono r">Prohibido</span></div>
+          <div class="plan-row"><span>No aumentar lote</span><span class="plan-mono r">Prohibido</span></div>
+          <div class="plan-row"><span>Respetar el plan</span><span class="plan-mono g">Siempre</span></div>
+          <div class="plan-row"><span>Diario de operaciones</span><span class="plan-mono a">Obligatorio</span></div>
+        </div>
+      </div>
+      <div class="checklist-box">
+        <div class="checklist-title"><i class="fa-solid fa-flag-checkered"></i>Checklist pre-trade</div>
+        <div class="checklist-list">
+          <label class="check-row"><input type="checkbox"><span>¿Estoy dentro de la ventana horaria? (9:00–11:00 AM ET)</span></label>
+          <label class="check-row"><input type="checkbox"><span>¿Revisé mi P&L y tengo margen disponible hoy?</span></label>
+          <label class="check-row"><input type="checkbox"><span>¿Identifiqué el POI / Order Block en HTF?</span></label>
+          <label class="check-row"><input type="checkbox"><span>¿Hubo barrido de liquidez confirmado?</span></label>
+          <label class="check-row"><input type="checkbox"><span>¿Veo FVG + CHoCH o BOS en LTF?</span></label>
+          <label class="check-row"><input type="checkbox"><span>¿El riesgo es máximo 0.5% del balance?</span></label>
+          <label class="check-row"><input type="checkbox"><span>¿Llevo menos de 3 pérdidas consecutivas hoy?</span></label>
+          <label class="check-row"><input type="checkbox"><span>¿Mi estado mental es neutro, sin estrés ni euforia?</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ CONEXION ══════════ -->
+    <div class="panel" id="p-conexion">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Pasos de conexión</div><div class="card-sub">Sigue el orden exacto</div></div></div>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num">01</div><div><div class="step-title">Compra tu cuenta FundingPips</div><div class="step-desc">Ve a <a href="https://fundingpips.com" target="_blank">fundingpips.com</a>, elige $5,000 y pasa el challenge. Recibirás Login, Password y Servidor MT5.</div></div></div>
+            <div class="step-item"><div class="step-num">02</div><div><div class="step-title">Crea cuenta en MetaApi</div><div class="step-desc">Regístrate gratis en <a href="https://metaapi.cloud" target="_blank">metaapi.cloud</a>. Es el puente entre MT5 y el sistema de protección.</div></div></div>
+            <div class="step-item"><div class="step-num">03</div><div><div class="step-title">Conecta tu MT5 en MetaApi</div><div class="step-desc">Agrega tu cuenta con Login, Password y Servidor de FundingPips. Obtendrás un Account ID y Token.</div></div></div>
+            <div class="step-item"><div class="step-num">04</div><div><div class="step-title">Activa la protección</div><div class="step-desc">Pega tu Token y Account ID a la derecha. El sistema empieza a monitorear en tiempo real.</div></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Credenciales MT5</div><div class="card-sub">Seguro y encriptado</div></div><i class="card-icon fa-solid fa-key" style="color:var(--amber)"></i></div>
+          <div class="form-group"><label class="form-label">MetaApi Token</label><div class="input-wrap"><input type="password" class="form-input" id="api-token" placeholder="Pega tu token aquí..."><button class="eye-btn" onclick="toggleEye('api-token')"><i class="fa-solid fa-eye"></i></button></div></div>
+          <div class="form-group"><label class="form-label">Account ID</label><input type="text" class="form-input" placeholder="ej. abc123def456..."></div>
+          <div class="form-group"><label class="form-label">Servidor MT5</label><input type="text" class="form-input" placeholder="ej. FundingPips-Live"></div>
+          <div class="form-group"><label class="form-label">Límite de pérdida</label><select class="form-input"><option value="1">1.0% — $50 en cuenta de $5K</option><option value="1.5">1.5% — $75 en cuenta de $5K</option><option value="0.5">0.5% — $25 en cuenta de $5K</option></select></div>
+          <button class="btn btn-primary btn-full" onclick="conectarCuenta()"><i class="fa-solid fa-plug"></i> Guardar y conectar</button>
+          <script>
+          function conectarCuenta() {
+            const url = document.getElementById("server-url") ? document.getElementById("server-url").value.trim() : "";
+            if (url) guardarServer(url);
+            else alert("Pega la URL de tu servidor Railway primero.");
+          }
+          </script>
+          <div class="form-group"><label class="form-label">URL del servidor Railway</label><input type="text" id="server-url" class="form-input" placeholder="https://tu-proyecto.railway.app" value=""></div>
+          <div class="sec-note"><i class="fa-solid fa-lock"></i>Credenciales almacenadas localmente. Nunca compartidas.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ ALERTAS ══════════ -->
+    <div class="panel" id="p-alertas">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Notificaciones</div><div class="card-sub">Canales de alerta activos</div></div><i class="card-icon fa-solid fa-bell" style="color:var(--amber)"></i></div>
+          <div class="toggle-list">
+            <div class="toggle-row"><div><span class="toggle-name">Alerta al 50% del límite</span><span class="toggle-desc">Aviso temprano</span></div><label class="switch"><input type="checkbox" checked><span class="sw"></span></label></div>
+            <div class="toggle-row"><div><span class="toggle-name">Alerta al 75% del límite</span><span class="toggle-desc">Zona de peligro</span></div><label class="switch"><input type="checkbox" checked><span class="sw"></span></label></div>
+            <div class="toggle-row"><div><span class="toggle-name">Push MT5 al bloquear</span><span class="toggle-desc">Celular y PC</span></div><label class="switch"><input type="checkbox" checked><span class="sw"></span></label></div>
+            <div class="toggle-row"><div><span class="toggle-name">Resumen diario por email</span><span class="toggle-desc">Al cierre de sesión NYSE</span></div><label class="switch"><input type="checkbox"><span class="sw"></span></label></div>
+            <div class="toggle-row"><div><span class="toggle-name">3 pérdidas seguidas</span><span class="toggle-desc">Para el día automáticamente</span></div><label class="switch"><input type="checkbox" checked><span class="sw"></span></label></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Reglas de protección</div><div class="card-sub">Protección multicapa activa</div></div></div>
+          <div class="rules-list">
+            <div class="rule-row"><i class="fa-solid fa-circle-check"></i><div><span class="rule-name">Bloqueo al 1% pérdida diaria</span><span class="rule-desc">5 horas · No manipulable desde ningún dispositivo</span></div></div>
+            <div class="rule-row"><i class="fa-solid fa-circle-check"></i><div><span class="rule-name">Stop tras 3 pérdidas seguidas</span><span class="rule-desc">Cierre automático de la sesión del día</span></div></div>
+            <div class="rule-row"><i class="fa-solid fa-circle-check"></i><div><span class="rule-name">Descanso tras 3 días rojos</span><span class="rule-desc">Recuperación mental obligatoria</span></div></div>
+            <div class="rule-row"><i class="fa-solid fa-circle-check"></i><div><span class="rule-name">Ventana 9:00–10:30 AM ET</span><span class="rule-desc">Sin operar fuera de la ventana horaria</span></div></div>
+            <div class="rule-row"><i class="fa-solid fa-circle-check"></i><div><span class="rule-name">Bloqueo multi-dispositivo</span><span class="rule-desc">Laptop, celular, tablet — todos bloqueados simultáneamente</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const BAL = 5000;
+let loss = 30, isBlocked = false, blockEnd = null, lockInterval = null;
+
+// ── CALENDAR DATA ──
+const calData = {
+  '2026-06-02': { pnl: 42 }, '2026-06-03': { pnl: -38 }, '2026-06-04': { pnl: 65 },
+  '2026-06-05': { pnl: -72 }, '2026-06-06': { pnl: 88 }, '2026-06-09': { pnl: -30 },
+  '2026-05-26': { pnl: 30 }, '2026-05-27': { pnl: -50 }, '2026-05-28': { pnl: 55 },
+  '2026-05-29': { pnl: -25 }, '2026-05-30': { pnl: 110 }, '2026-05-20': { pnl: 48 },
+  '2026-05-21': { pnl: -60 }, '2026-05-22': { pnl: 75 }, '2026-05-23': { pnl: -20 },
+};
+
+let calYear = 2026, calMonth = 5; // 0-indexed: 5 = June
+
+function buildCalendar() {
+  const MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  setText('cal-month-label', MONTHS[calMonth] + ' ' + calYear);
+  const grid = document.getElementById('cal-grid');
+  const today = new Date(); const todayKey = fmt(today.getFullYear(), today.getMonth(), today.getDate());
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  let html = '';
+  for (let i = 0; i < firstDay; i++) html += '<div class="cal-day empty"></div>';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const key = fmt(calYear, calMonth, d);
+    const data = calData[key];
+    const dow = new Date(calYear, calMonth, d).getDay();
+    const isWeekend = dow === 0 || dow === 6;
+    const isToday = key === todayKey;
+    let cls = 'cal-day ';
+    let inner = `<span class="cal-day-num">${d}</span>`;
+    if (isToday) inner += '<div class="cal-day-today"></div>';
+    if (data) {
+      cls += data.pnl >= 0 ? 'win' : 'loss';
+      const sign = data.pnl >= 0 ? '+' : '';
+      inner += `<span class="cal-day-pnl">${sign}$${Math.abs(data.pnl)}</span>`;
+    } else {
+      cls += isWeekend ? 'empty' : 'inactive';
+    }
+    html += `<div class="${cls}" title="${key}">${inner}</div>`;
+  }
+  grid.innerHTML = html;
+}
+
+function fmt(y, m, d) { return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
+function prevMonth() { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } buildCalendar(); }
+function nextMonth() { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } buildCalendar(); }
+
+// ── RISK LOGIC ──
+function updateAll() {
+  const pct = parseFloat(document.getElementById('lim-sl').value);
+  const lim = Math.round(BAL * pct / 100);
+  const used = Math.min((loss / lim) * 100, 100);
+  const ur = Math.round(used);
+  const rest = Math.max(lim - loss, 0);
+  setText('sl-v', pct.toFixed(1) + '%'); setText('sl-usd', '$' + lim); setText('sl-rest', '$' + Math.round(rest));
+  setText('k-lim', '$' + lim); setText('k-lpct', pct.toFixed(1) + '% configurado');
+  setText('k-pnl', '-$' + Math.round(loss)); setText('k-pct', '-' + (loss / BAL * 100).toFixed(2) + '%');
+  setText('k-eq', '$' + (BAL - loss).toLocaleString());
+  setText('r-used', '$' + Math.round(loss) + ' usados de $' + lim + ' límite');
+  setText('r-rest', '$' + Math.round(rest) + ' restantes');
+  const f = document.getElementById('rfill'); const p = document.getElementById('rpct');
+  if (f) { f.style.width = ur + '%'; f.className = 'risk-fill ' + (used < 40 ? 'safe' : used < 75 ? 'warn' : 'danger'); }
+  if (p) { p.textContent = ur + '%'; p.style.color = used < 40 ? 'var(--green)' : used < 75 ? 'var(--amber)' : 'var(--red)'; }
+  if (used >= 100 && !isBlocked) {
+    isBlocked = true; blockEnd = Date.now() + 5 * 3600000;
+    localStorage.setItem('vblk', blockEnd);
+    document.getElementById('blk-bar').classList.add('show');
+    showLock();
+  }
+}
+document.getElementById('lim-sl').addEventListener('input', updateAll);
+function triggerBlock() { if (isBlocked) return; const lim = Math.round(BAL * parseFloat(document.getElementById('lim-sl').value) / 100); loss = lim; updateAll(); }
+function resetDemo() { isBlocked = false; blockEnd = null; loss = 30; localStorage.removeItem('vblk'); if (lockInterval) clearInterval(lockInterval); hideLock(); document.getElementById('blk-bar').classList.remove('show'); updateAll(); }
+
+// ── LOCKSCREEN ──
+function showLock() { const ls = document.getElementById('lockscreen'); ls.style.display = 'flex'; initParticles(); startCountdown(); }
+function hideLock() { document.getElementById('lockscreen').style.display = 'none'; if (lockInterval) clearInterval(lockInterval); }
+function startCountdown() {
+  if (lockInterval) clearInterval(lockInterval);
+  const tick = () => {
+    const r = blockEnd - Date.now();
+    if (r <= 0) { clearInterval(lockInterval); isBlocked = false; localStorage.removeItem('vblk'); hideLock(); loss = 0; updateAll(); return; }
+    const h = Math.floor(r / 3600000), m = Math.floor((r % 3600000) / 60000), s = Math.floor((r % 60000) / 1000);
+    setText('lcd', [h, m, s].map(x => String(x).padStart(2, '0')).join(':'));
+  };
+  tick(); lockInterval = setInterval(tick, 1000);
+}
+function initParticles() {
+  const c = document.getElementById('lc'); if (!c) return;
+  const ctx = c.getContext('2d'); c.width = window.innerWidth; c.height = window.innerHeight;
+  const pts = Array.from({ length: 60 }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5, r: Math.random() * 2 + .5, a: Math.random() * .3 + .1 }));
+  const draw = () => {
+    if (document.getElementById('lockscreen').style.display === 'none') return;
+    ctx.clearRect(0, 0, c.width, c.height);
+    pts.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > c.width) p.vx *= -1;
+      if (p.y < 0 || p.y > c.height) p.vy *= -1;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(220,38,38,${p.a})`; ctx.fill();
+    }); requestAnimationFrame(draw);
+  }; draw();
+}
+
+// ── CLOCK ──
+setInterval(() => { const n = new Date(); setText('clk', [n.getHours(), n.getMinutes(), n.getSeconds()].map(x => String(x).padStart(2, '0')).join(':')); }, 1000);
+
+// ── PANEL NAV ──
+const panelTitles = {
+  dashboard: ['Dashboard', 'Protección activa · NYSE Open Session'],
+  historial: ['Historial', 'Rendimiento por sesión y calendario'],
+  plan: ['Plan de Trading', 'Sistema ICT / Smart Money'],
+  conexion: ['Conexión MT5', 'FundingPips + MetaApi'],
+  alertas: ['Alertas', 'Notificaciones y reglas de protección'],
+
+};
+function setPanel(name, el) {
+  document.querySelectorAll('.nav-link').forEach(x => x.classList.remove('active'));
+  if (el) el.classList.add('active');
+  document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+  document.getElementById('p-' + name).classList.add('active');
+  const t = panelTitles[name]; if (t) { setText('page-title', t[0]); setText('page-sub', t[1]); }
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+// ── BAR CHART ──
+const sessions = [
+  {d:'28M',v:42},{d:'29M',v:-38},{d:'30M',v:65},{d:'02J',v:-72},{d:'03J',v:88},
+  {d:'04J',v:30},{d:'05J',v:-50},{d:'06J',v:55},{d:'09J',v:-25},{d:'10J',v:110},
+  {d:'11J',v:48},{d:'12J',v:-60}
+];
+const mx = Math.max(...sessions.map(d => Math.abs(d.v)));
+const bc = document.getElementById('chart-bars');
+if (bc) bc.innerHTML = sessions.map(d => {
+  const h = Math.round((Math.abs(d.v) / mx) * 82);
+  return `<div class="chart-bar-wrap"><div class="chart-bar ${d.v >= 0 ? 'g' : 'r'}" style="height:${h}px" title="${d.v > 0 ? '+' : ''}$${d.v}"></div><div class="chart-label">${d.d}</div></div>`;
+}).join('');
+
+// ── TRADE TABLE ──
+const trades = [
+  {date:'09 Jun',pair:'NAS100',dir:'SELL',pnl:-30,pct:-0.60},
+  {date:'06 Jun',pair:'EURUSD',dir:'BUY',pnl:88,pct:1.76},
+  {date:'05 Jun',pair:'NAS100',dir:'SELL',pnl:-50,pct:-1.00},
+  {date:'04 Jun',pair:'GBP/USD',dir:'BUY',pnl:30,pct:0.60},
+  {date:'03 Jun',pair:'NAS100',dir:'BUY',pnl:88,pct:1.76},
+  {date:'02 Jun',pair:'NAS100',dir:'SELL',pnl:-72,pct:-1.44},
+  {date:'30 May',pair:'NAS100',dir:'BUY',pnl:42,pct:0.84},
+];
+const tb = document.getElementById('tbody');
+if (tb) tb.innerHTML = trades.map(t => {
+  const g = t.pnl >= 0;
+  return `<div class="table-row">
+    <span class="td-date">${t.date}</span>
+    <span class="td-pair">${t.pair}</span>
+    <span class="td-dir ${t.dir === 'BUY' ? 'buy' : 'sell'}">${t.dir}</span>
+    <span class="td-pnl ${g ? 'pos' : 'neg'}">${g ? '+' : ''}$${Math.abs(t.pnl)}</span>
+    <span style="font-family:var(--mono);font-size:12px;color:var(--txt2)">${g ? '+' : ''}${t.pct.toFixed(2)}%</span>
+    <span class="td-badge ${g ? 'win' : 'loss'}">${g ? 'WIN' : 'LOSS'}</span>
+  </div>`;
+}).join('');
+
+// ── USER INFO ──
+// Usuario fijo
+const u = JSON.parse(localStorage.getItem('peqsr_user') || '{"name":"Maycol","plan":"pro"}');
+textContent('u-av', (u.name||'M').charAt(0).toUpperCase());
+textContent('u-name', u.name||'Maycol');
+textContent('u-firm', 'FundingPips · Pro');
+
+// ── CHECK STORED BLOCK ──
+const stored = localStorage.getItem('vblk');
+if (stored && parseInt(stored) > Date.now()) { isBlocked = true; blockEnd = parseInt(stored); showLock(); }
+
+// ── HELPERS ──
+function resetChecklist() { document.querySelectorAll('.check-row input').forEach(x => x.checked = false); }
+function toggleEye(id) { const e = document.getElementById(id); if (e) e.type = e.type === 'password' ? 'text' : 'password'; }
+
+function logout() { localStorage.removeItem('velocrea_user'); window.location.href = '../index.html'; }
+function setText(id, t) { const e = document.getElementById(id); if (e) e.textContent = t; }
+function textContent(id, t) { const e = document.getElementById(id); if (e) e.textContent = t; }
+
+// ── INIT ──
+buildCalendar();
+updateAll();
+
+// ── CONEXIÓN AL SERVIDOR RAILWAY ──────────────────────
+// Cambia esta URL por la que te da Railway cuando despliegues
+const SERVER_URL = localStorage.getItem('peqsr_server') || '';
+
+async function fetchEstado() {
+  if (!SERVER_URL) return;
+  try {
+    const r = await fetch(SERVER_URL + '/estado');
+    if (!r.ok) return;
+    const d = await r.json();
+
+    // Actualizar KPIs con datos reales
+    if (d.balance) {
+      const bal = d.balance;
+      const eq  = d.equity;
+      const pnl = d.pnlHoy;
+      const lim = d.limiteUSD;
+      const pct = d.pctUsado;
+
+      setText('k-eq',  '$' + eq.toLocaleString('en', {maximumFractionDigits:2}));
+      setText('k-pnl', (pnl >= 0 ? '+' : '') + '$' + Math.abs(pnl).toFixed(2));
+      setText('k-pct', (pnl >= 0 ? '+' : '') + (pnl/bal*100).toFixed(2) + '%');
+      setText('k-lim', '$' + lim.toFixed(2));
+      setText('r-used', '$' + Math.abs(Math.min(pnl,0)).toFixed(2) + ' usados de $' + lim.toFixed(2));
+      setText('r-rest', '$' + Math.max(lim - Math.abs(Math.min(pnl,0)), 0).toFixed(2) + ' restantes');
+
+      const f = document.getElementById('rfill');
+      const p = document.getElementById('rpct');
+      if (f) { f.style.width = pct + '%'; f.className = 'risk-fill ' + (pct < 40 ? 'safe' : pct < 75 ? 'warn' : 'danger'); }
+      if (p) { p.textContent = Math.round(pct) + '%'; p.style.color = pct < 40 ? 'var(--green)' : pct < 75 ? 'var(--amber)' : 'var(--red)'; }
+    }
+
+    // Si bloqueado → mostrar pantalla de bloqueo
+    if (d.bloqueado && d.bloqueoHasta) {
+      isBlocked = true;
+      blockEnd  = new Date(d.bloqueoHasta).getTime();
+      document.getElementById('blk-bar').classList.add('show');
+      showLock();
+    }
+
+    // Indicador de conexión en topbar
+    const sub = document.getElementById('page-sub');
+    if (sub && d.conectado) sub.textContent = '🟢 MT5 conectado · Monitoreo activo';
+    else if (sub) sub.textContent = '🔴 Sin conexión al servidor';
+
+  } catch(e) {
+    console.warn('Server no disponible:', e.message);
+  }
+}
+
+// Fetch cada 10 segundos si hay servidor configurado
+if (SERVER_URL) {
+  fetchEstado();
+  setInterval(fetchEstado, 10000);
+}
+
+// ── GUARDAR URL DEL SERVIDOR ──
+function guardarServer(url) {
+  localStorage.setItem('peqsr_server', url);
+  location.reload();
+}
+</script>
+</body>
+</html>

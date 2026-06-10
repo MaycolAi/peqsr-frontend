@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIERDE EL QUE SE RINDE · Protege tu cuenta fondeada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --red:#dc2626;--red2:#b91c1c;--red-glow:rgba(220,38,38,0.18);
+  --green:#16a34a;--amber:#d97706;--blue:#2563eb;
+  --bg:#07070b;--bg2:#0d0d14;--bg3:#12121a;--bg4:#181824;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.11);--border3:rgba(255,255,255,0.18);
+  --txt:#f0ece4;--txt2:#888898;--txt3:#44445a;
+  --r:14px;--rs:9px;
+  --font:'Outfit',sans-serif;--display:'Bebas Neue',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);overflow-x:hidden}
+a{text-decoration:none;color:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:300;transition:all 0.3s;padding:0 24px}
+.nav.scrolled{background:rgba(7,7,11,0.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:66px;gap:24px}
+.nav-logo{display:flex;align-items:center;gap:11px;cursor:pointer}
+.nav-logo-icon{width:34px;height:34px;background:var(--red);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;flex-shrink:0;box-shadow:0 0 16px var(--red-glow)}
+.nav-brand{font-family:var(--display);font-size:16px;letter-spacing:3px;color:var(--txt)}
+.nav-links{display:flex;gap:26px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--txt2);transition:color 0.2s}
+.nav-links a:hover{color:var(--txt)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.btn-ghost{padding:8px 18px;border-radius:var(--rs);border:1px solid var(--border2);background:transparent;color:var(--txt2);font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;transition:all 0.2s}
+.btn-ghost:hover{background:var(--bg3);color:var(--txt)}
+.btn-red{padding:9px 20px;border-radius:var(--rs);border:none;background:var(--red);color:#fff;font-family:var(--font);font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s}
+.btn-red:hover{background:var(--red2);box-shadow:0 4px 14px var(--red-glow)}
+.hamburger{display:none;background:none;border:none;color:var(--txt);font-size:20px;cursor:pointer;padding:6px}
+.mobile-nav{display:none;flex-direction:column;gap:8px;padding:14px 0;border-top:1px solid var(--border)}
+.mobile-nav a,.mobile-nav button{font-size:15px;color:var(--txt2);padding:8px 0;background:none;border:none;font-family:var(--font);cursor:pointer;text-align:left}
+.mobile-nav.open{display:flex}
+
+/* ── TICKER ── */
+.ticker{background:var(--red);overflow:hidden;padding:9px 0;white-space:nowrap}
+.ticker-inner{display:inline-flex;animation:ticker 30s linear infinite}
+.ticker-inner span{padding:0 44px;font-size:12px;font-weight:600;letter-spacing:0.5px;color:rgba(255,255,255,0.92)}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:110px 24px 80px}
+#hero-canvas{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;z-index:0;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 0%,transparent 100%)}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.25);border-radius:20px;padding:6px 14px;font-size:13px;color:rgba(220,38,38,0.95);font-weight:600;margin-bottom:22px}
+.live-dot{width:7px;height:7px;background:var(--red);border-radius:50%;animation:ldot 2s infinite;flex-shrink:0}
+@keyframes ldot{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(220,38,38,0.5)}50%{opacity:0.5;box-shadow:0 0 0 6px rgba(220,38,38,0)}}
+.hero-title{font-family:var(--display);font-size:clamp(44px,5.5vw,72px);line-height:1.01;letter-spacing:1px;margin-bottom:20px;animation:fadeUp 0.6s ease both}
+.hero-title-red{color:var(--red)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hero-sub{font-size:16px;color:var(--txt2);line-height:1.75;margin-bottom:28px;max-width:510px;animation:fadeUp 0.6s 0.1s ease both}
+.hero-quote{display:flex;align-items:flex-start;gap:10px;background:rgba(255,255,255,0.03);border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:32px;animation:fadeUp 0.6s 0.18s ease both}
+.hero-quote i{color:var(--red);font-size:15px;flex-shrink:0;margin-top:2px}
+.hero-quote span{font-size:14px;color:var(--txt2);font-style:italic;line-height:1.65}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:38px;animation:fadeUp 0.6s 0.26s ease both}
+.btn-hero-red{display:inline-flex;align-items:center;gap:9px;padding:15px 30px;border-radius:var(--rs);border:none;background:var(--red);color:#fff;font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;transition:all 0.2s}
+.btn-hero-red:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 8px 28px var(--red-glow)}
+.btn-hero-ghost{display:inline-flex;align-items:center;gap:9px;padding:15px 24px;border-radius:var(--rs);border:1px solid var(--border2);background:transparent;color:var(--txt2);font-family:var(--font);font-size:15px;font-weight:500;cursor:pointer;transition:all 0.2s}
+.btn-hero-ghost:hover{background:var(--bg3);color:var(--txt)}
+.hero-stats{display:flex;align-items:center;gap:22px;animation:fadeUp 0.6s 0.34s ease both}
+.stat-num{font-family:var(--display);font-size:28px;color:var(--txt);display:block;line-height:1}
+.stat-lbl{font-size:11px;color:var(--txt3);display:block;margin-top:2px}
+.stat-div{width:1px;height:38px;background:var(--border2)}
+
+/* ── MOCKUP ── */
+.hero-mockup{animation:fadeUp 0.8s 0.16s ease both}
+.mockup{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);overflow:hidden;box-shadow:0 50px 100px rgba(0,0,0,0.65),0 0 60px rgba(220,38,38,0.05)}
+.mockup-bar{background:var(--bg3);padding:10px 14px;display:flex;gap:6px;align-items:center}
+.mockup-bar span{width:10px;height:10px;border-radius:50%}
+.mockup-bar span:nth-child(1){background:#ef4444}
+.mockup-bar span:nth-child(2){background:#f59e0b}
+.mockup-bar span:nth-child(3){background:#10b981}
+.mockup-body{padding:22px}
+.m-label{font-size:10px;color:var(--txt3);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;font-weight:600}
+.m-track{background:var(--bg4);border-radius:4px;height:9px;overflow:hidden;margin-bottom:18px}
+.m-fill{height:100%;background:var(--red);border-radius:4px;width:0}
+.m-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.m-stat{background:var(--bg4);border-radius:8px;padding:10px 12px}
+.m-stat-l{font-size:10px;color:var(--txt3);display:block;margin-bottom:3px}
+.m-stat-v{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--txt);display:block}
+.m-stat-v.r{color:var(--red)}
+.m-alert{display:flex;align-items:center;gap:8px;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.2);border-radius:8px;padding:10px 14px;font-size:12px;color:rgba(220,38,38,0.9);font-weight:500;opacity:0;transition:opacity 0.5s}
+.m-alert.show{opacity:1}
+.m-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.m-kpi{background:var(--bg4);border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:8px}
+.m-kpi-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.m-kpi-icon.g{background:rgba(22,163,74,0.12);color:var(--green)}.m-kpi-icon.r{background:rgba(220,38,38,0.12);color:var(--red)}
+.m-kpi-lbl{font-size:9px;color:var(--txt3);display:block}
+.m-kpi-val{font-family:var(--mono);font-size:13px;font-weight:700;display:block}
+.m-kpi-val.g{color:var(--green)}.m-kpi-val.r{color:var(--red)}
+
+/* ── FIRMS ── */
+.firms{padding:22px 24px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2)}
+.firms-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.firms-label{font-size:11px;color:var(--txt3);white-space:nowrap;font-weight:600;letter-spacing:0.5px}
+.firms-list{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+.firms-list span{font-family:var(--display);font-size:12px;letter-spacing:2px;color:var(--txt3);transition:color 0.2s}
+.firms-list span:hover{color:var(--txt2)}
+
+/* ── SECTIONS ── */
+.section-inner{max-width:1200px;margin:0 auto}
+.section-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.18);border-radius:20px;padding:5px 14px;margin-bottom:18px}
+.section-title{font-family:var(--display);font-size:clamp(32px,4vw,52px);color:var(--txt);letter-spacing:1px;line-height:1.06;margin-bottom:14px;text-align:center}
+.section-title.left{text-align:left}
+.section-sub{font-size:15px;color:var(--txt2);text-align:center;margin-bottom:52px;line-height:1.7}
+
+/* ── QUOTE BANNER ── */
+.quote-banner{padding:56px 24px;background:linear-gradient(135deg,var(--bg2),rgba(220,38,38,0.03));border-bottom:1px solid var(--border)}
+.quote-inner{max-width:820px;margin:0 auto;text-align:center}
+.quote-fire{font-size:28px;margin-bottom:16px;display:block}
+.quote-text{font-family:var(--display);font-size:clamp(22px,3vw,32px);letter-spacing:1px;color:var(--txt);line-height:1.3;margin-bottom:10px}
+.quote-text span{color:var(--red)}
+.quote-attr{font-size:13px;color:var(--txt3)}
+
+/* ── HOW ── */
+.how{padding:100px 24px}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.step-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:30px;text-align:center;transition:all 0.22s;position:relative;overflow:hidden}
+.step-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(220,38,38,0.04),transparent);opacity:0;transition:opacity 0.22s}
+.step-card:hover{border-color:rgba(220,38,38,0.22);transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,0.3)}
+.step-card:hover::before{opacity:1}
+.step-num{font-family:var(--display);font-size:52px;color:rgba(255,255,255,0.04);line-height:1;margin-bottom:18px}
+.step-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 18px}
+.step-icon.g{background:rgba(22,163,74,0.12);color:var(--green)}
+.step-icon.a{background:rgba(217,119,6,0.12);color:var(--amber)}
+.step-icon.r{background:rgba(220,38,38,0.12);color:var(--red)}
+.step-card h3{font-size:17px;font-weight:700;color:var(--txt);margin-bottom:10px}
+.step-card p{font-size:14px;color:var(--txt2);line-height:1.7}
+.step-card p em{color:rgba(220,38,38,0.65);font-style:italic}
+
+/* ── FEATURES ── */
+.features{padding:100px 24px;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.feat-list{display:flex;flex-direction:column;gap:22px;margin-top:32px}
+.feat-item{display:flex;align-items:flex-start;gap:14px}
+.feat-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;margin-top:2px}
+.feat-icon.g{background:rgba(22,163,74,0.12);color:var(--green)}.feat-icon.b{background:rgba(37,99,235,0.12);color:var(--blue)}.feat-icon.a{background:rgba(217,119,6,0.12);color:var(--amber)}.feat-icon.r{background:rgba(220,38,38,0.12);color:var(--red)}
+.feat-item strong{font-size:15px;font-weight:700;color:var(--txt);display:block;margin-bottom:4px}
+.feat-item p{font-size:13px;color:var(--txt2);line-height:1.65}
+.feat-visual{position:relative}
+.feat-visual img{width:100%;border-radius:var(--r);filter:brightness(0.6);display:block}
+.feat-visual-badge{position:absolute;bottom:18px;left:18px;background:rgba(22,163,74,0.88);color:#fff;font-size:12px;font-weight:700;padding:7px 16px;border-radius:20px;display:flex;align-items:center;gap:7px}
+
+/* ── MOTIVE STRIP ── */
+.motive-strip{border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.motive-strip-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.strip-item{padding:26px 30px;display:flex;align-items:flex-start;gap:13px;border-right:1px solid var(--border)}
+.strip-item:last-child{border-right:none}
+.strip-item i{font-size:18px;color:var(--red);flex-shrink:0;margin-top:2px}
+.strip-item span{font-size:13px;color:var(--txt2);line-height:1.6;font-style:italic}
+
+/* ── PRICING ── */
+.pricing{padding:100px 24px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.pricing-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:30px;position:relative;transition:all 0.22s;display:flex;flex-direction:column}
+.pricing-card:hover{border-color:var(--border2);transform:translateY(-4px)}
+.pricing-card.featured{border:2px solid var(--red);background:linear-gradient(135deg,var(--bg2),rgba(220,38,38,0.04))}
+.plan-popular{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:4px 14px;border-radius:20px;white-space:nowrap}
+.plan-badge{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--txt3);margin-bottom:12px}
+.plan-amount{font-family:var(--display);font-size:48px;color:var(--txt);letter-spacing:1px;line-height:1}
+.plan-period{font-size:15px;color:var(--txt3);margin-left:2px}
+.plan-sol{font-size:12px;color:var(--txt3);margin-top:2px;margin-bottom:8px}
+.plan-sol .sv{color:rgba(255,255,255,0.45);font-weight:700}
+.plan-desc{font-size:13px;color:var(--txt2);margin-bottom:20px;line-height:1.5}
+.plan-divider{height:1px;background:var(--border);margin-bottom:20px}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:20px;flex:1}
+.plan-features li{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--txt2);line-height:1.5}
+.plan-features li i{font-size:12px;margin-top:2px;flex-shrink:0}
+.plan-features li i.fa-check{color:var(--green)}.plan-features li i.fa-times{color:var(--txt3)}
+.plan-motive{font-size:12px;color:var(--txt3);font-style:italic;border-left:2px solid var(--red);padding-left:10px;margin-bottom:20px;line-height:1.5}
+.plan-btn{width:100%;padding:12px;border-radius:var(--rs);font-family:var(--font);font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;border:none}
+.plan-btn.red{background:var(--red);color:#fff}.plan-btn.red:hover{background:var(--red2);box-shadow:0 4px 14px var(--red-glow)}
+.plan-btn.ghost{background:transparent;color:var(--txt2);border:1px solid var(--border2)}.plan-btn.ghost:hover{background:var(--bg3);color:var(--txt)}
+.pricing-note{text-align:center;font-size:12px;color:var(--txt3);margin-top:22px;display:flex;align-items:center;justify-content:center;gap:6px}
+.pricing-note i{color:var(--green)}
+
+/* ── TESTIMONIALS ── */
+.testimonios{padding:100px 24px;background:var(--bg2);border-top:1px solid var(--border)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.testi-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:28px;transition:border-color 0.2s}
+.testi-card:hover{border-color:var(--border2)}
+.testi-stars{color:#f59e0b;font-size:14px;letter-spacing:2px;margin-bottom:14px}
+.testi-card > p{font-size:14px;color:var(--txt2);line-height:1.7;margin-bottom:18px}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-avatar{width:36px;height:36px;background:linear-gradient(135deg,var(--red),#7c0000);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff;flex-shrink:0}
+.testi-author strong{font-size:14px;color:var(--txt);display:block}
+.testi-author span{font-size:11px;color:var(--txt3)}
+
+/* ── FAQ ── */
+.faq{padding:90px 24px;border-top:1px solid var(--border)}
+.faq-list{max-width:760px;margin:50px auto 0;display:flex;flex-direction:column;gap:0}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:18px 0;cursor:pointer;font-size:15px;font-weight:600;color:var(--txt);gap:16px;transition:color 0.2s}
+.faq-q:hover{color:var(--red)}
+.faq-q i{font-size:13px;color:var(--txt3);flex-shrink:0;transition:transform 0.2s}
+.faq-item.open .faq-q i{transform:rotate(180deg);color:var(--red)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:16px}
+.faq-a p{font-size:14px;color:var(--txt2);line-height:1.7}
+
+/* ── CTA FINAL ── */
+.cta-final{padding:100px 24px;text-align:center;position:relative;overflow:hidden}
+.cta-final::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(220,38,38,0.05) 0%,transparent 70%);pointer-events:none}
+.cta-inner{max-width:680px;margin:0 auto;position:relative}
+.cta-fire{font-size:36px;margin-bottom:20px;display:block}
+.cta-title{font-family:var(--display);font-size:clamp(36px,5vw,62px);letter-spacing:1.5px;color:var(--txt);line-height:1.04;margin-bottom:16px}
+.cta-title span{color:var(--red)}
+.cta-sub{font-size:15px;color:var(--txt2);margin-bottom:32px}
+.cta-note{font-size:12px;color:var(--txt3);margin-top:16px}
+.cta-note span{margin:0 8px}
+
+/* ── FOOTER ── */
+.footer{padding:50px 24px 32px;border-top:1px solid var(--border);background:var(--bg2)}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand .footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.footer-logo-icon{width:32px;height:32px;background:var(--red);border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;flex-shrink:0}
+.footer-logo-text{font-family:var(--display);font-size:14px;letter-spacing:2.5px;color:var(--txt)}
+.footer-brand p{font-size:13px;color:var(--txt3);line-height:1.6;max-width:260px}
+.footer-col-title{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--txt2);margin-bottom:14px}
+.footer-col-links{display:flex;flex-direction:column;gap:8px}
+.footer-col-links a{font-size:13px;color:var(--txt3);transition:color 0.2s}
+.footer-col-links a:hover{color:var(--txt2)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:12px;color:var(--txt3)}
+.footer-motive{font-size:12px;color:var(--txt3);font-style:italic}
+
+/* ══════════════ OVERLAY & MODALS ══════════════ */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(6px);z-index:400;display:none;animation:fadeIn 0.2s ease}
+.overlay.show{display:block}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.95);background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);width:min(460px,94vw);max-height:90vh;overflow-y:auto;z-index:401;opacity:0;pointer-events:none;transition:all 0.22s cubic-bezier(.4,0,.2,1)}
+.modal.open{opacity:1;pointer-events:all;transform:translate(-50%,-50%) scale(1)}
+.modal-close{position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.06);border:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--txt2);cursor:pointer;transition:all 0.15s;font-size:13px;z-index:2}
+.modal-close:hover{background:rgba(255,255,255,0.12);color:var(--txt)}
+.modal-panel{padding:32px 30px}
+.modal-panel.hidden{display:none}
+.modal-logo{width:46px;height:46px;background:var(--red);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;margin:0 auto 18px;box-shadow:0 0 24px var(--red-glow)}
+.modal-title{font-family:var(--display);font-size:26px;letter-spacing:2px;color:var(--txt);text-align:center;margin-bottom:4px}
+.modal-sub{font-size:13px;color:var(--txt3);text-align:center;margin-bottom:24px}
+.form-group{margin-bottom:14px}
+.form-label{font-size:11px;font-weight:700;color:var(--txt2);text-transform:uppercase;letter-spacing:0.7px;display:block;margin-bottom:6px}
+.form-input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--rs);padding:10px 14px;color:var(--txt);font-size:14px;font-family:var(--font);outline:none;transition:border-color 0.2s}
+.form-input:focus{border-color:var(--red)}.form-input::placeholder{color:var(--txt3)}
+.input-wrap{position:relative}
+.eye-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--txt3);cursor:pointer;font-size:13px;padding:4px}
+.eye-btn:hover{color:var(--txt2)}
+.forgot-link{text-align:right;margin-top:-8px;margin-bottom:14px}
+.forgot-link a{font-size:12px;color:var(--txt3);transition:color 0.2s}.forgot-link a:hover{color:var(--red)}
+.btn-modal-red{width:100%;padding:12px;border-radius:var(--rs);border:none;background:var(--red);color:#fff;font-family:var(--font);font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:16px}
+.btn-modal-red:hover{background:var(--red2);box-shadow:0 4px 16px var(--red-glow)}
+.modal-divider{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.modal-divider::before,.modal-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.modal-divider span{font-size:12px;color:var(--txt3)}
+.btn-google{width:100%;padding:11px;border-radius:var(--rs);border:1px solid var(--border2);background:transparent;color:var(--txt2);font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:16px}
+.btn-google:hover{background:var(--bg3);color:var(--txt)}
+.modal-switch{text-align:center;font-size:13px;color:var(--txt3)}
+.modal-switch a{color:var(--red);font-weight:600;cursor:pointer}
+.modal-terms{font-size:11px;color:var(--txt3);text-align:center;margin-bottom:12px;line-height:1.6}
+.modal-terms a{color:var(--txt3)}.modal-terms a:hover{color:var(--txt2)}
+.plan-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.plan-opt{border:1px solid var(--border2);border-radius:var(--rs);padding:10px 8px;text-align:center;cursor:pointer;transition:all 0.15s}
+.plan-opt:hover{border-color:var(--border3)}
+.plan-opt.active{border-color:var(--red);background:rgba(220,38,38,0.07)}
+.plan-opt-name{font-size:13px;font-weight:700;color:var(--txt);margin-bottom:2px}
+.plan-opt-price{font-family:var(--mono);font-size:11px;color:var(--red);margin-bottom:2px}
+.plan-opt-price.free{color:var(--green)}
+.plan-opt-desc{font-size:10px;color:var(--txt3);line-height:1.3}
+.success-icon{font-size:50px;text-align:center;margin-bottom:16px;animation:pop 0.4s ease}
+@keyframes pop{from{transform:scale(0.5);opacity:0}to{transform:scale(1);opacity:1}}
+.progress-bar{background:var(--bg3);border-radius:4px;height:4px;overflow:hidden;margin-top:20px}
+.progress-fill{height:100%;background:var(--green);border-radius:4px;width:0;transition:width 2.5s ease}
+
+
+.voucher-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.95);background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:30px 28px 24px;width:min(480px,94vw);max-height:90vh;overflow-y:auto;z-index:402;opacity:0;pointer-events:none;transition:all 0.22s cubic-bezier(.4,0,.2,1)}
+.voucher-modal.open{opacity:1;pointer-events:all;transform:translate(-50%,-50%) scale(1)}
+.alt-links{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.alt-link{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;transition:opacity 0.18s}
+.alt-link:hover{opacity:0.85}
+.alt-link.wa{background:#25d366;color:#fff}.alt-link.em{background:#3b82f6;color:#fff}
+
+/* ══ SUPPORT FAB ══ */
+.support-fab-wrap{position:fixed;bottom:24px;right:24px;z-index:500;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.support-menu{display:flex;flex-direction:column;gap:8px;align-items:flex-end;opacity:0;pointer-events:none;transform:translateY(12px);transition:all 0.22s cubic-bezier(.4,0,.2,1)}
+.support-menu.open{opacity:1;pointer-events:all;transform:translateY(0)}
+.sup-item{display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:25px;font-size:13px;font-weight:700;cursor:pointer;border:none;text-decoration:none;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,0.35);transition:transform 0.15s,opacity 0.15s}
+.sup-item:hover{transform:scale(1.04)}
+.sup-item i{font-size:14px}
+.sup-wa{background:#25d366;color:#fff}
+.sup-email{background:#3b82f6;color:#fff}
+.sup-chat{background:#8b5cf6;color:#fff}
+.fab-btn{width:54px;height:54px;border-radius:50%;background:var(--red);border:none;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 22px var(--red-glow);transition:all 0.2s;display:flex;align-items:center;justify-content:center}
+.fab-btn:hover{transform:scale(1.1);box-shadow:0 6px 28px var(--red-glow)}
+.fab-tooltip{position:absolute;right:62px;background:rgba(0,0,0,0.75);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 0.2s}
+.fab-btn:hover .fab-tooltip{opacity:1}
+
+/* ══ CHAT WIDGET ══ */
+.chat-widget{position:fixed;bottom:90px;right:24px;width:320px;background:var(--bg2);border:1px solid var(--border2);border-radius:16px;z-index:500;box-shadow:0 12px 50px rgba(0,0,0,0.5);display:none;flex-direction:column;overflow:hidden;animation:slideUp 0.22s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.chat-widget.open{display:flex}
+.chat-head{background:linear-gradient(135deg,var(--bg3),var(--bg4));padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.chat-head-info{display:flex;align-items:center;gap:10px}
+.chat-avatar{width:36px;height:36px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;box-shadow:0 0 12px var(--red-glow)}
+.chat-head-info strong{color:var(--txt);font-size:13px;display:block}
+.chat-status{font-size:11px;color:var(--txt3);display:flex;align-items:center;gap:4px}
+.chat-status .live-dot{width:5px;height:5px}
+.chat-close-btn{background:none;border:none;color:var(--txt3);cursor:pointer;font-size:14px;padding:4px}
+.chat-msgs{padding:14px;max-height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin;scrollbar-color:var(--border2) transparent}
+.msg-bot{align-self:flex-start}.msg-user{align-self:flex-end}
+.bubble{padding:9px 13px;border-radius:12px;font-size:12px;line-height:1.55;max-width:235px}
+.msg-bot .bubble{background:rgba(255,255,255,0.06);color:var(--txt2);border-bottom-left-radius:3px}
+.msg-user .bubble{background:var(--red);color:#fff;border-bottom-right-radius:3px}
+.quick-replies{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.qr-btn{background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.22);color:#f87171;border-radius:20px;padding:4px 10px;font-size:11px;cursor:pointer;transition:all 0.15s}
+.qr-btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.chat-input-row{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--border)}
+.chat-input{flex:1;background:rgba(255,255,255,0.05);border:1px solid var(--border2);border-radius:8px;padding:8px 12px;color:var(--txt);font-size:12px;outline:none;font-family:var(--font)}
+.chat-input::placeholder{color:var(--txt3)}
+.chat-send-btn{background:var(--red);border:none;border-radius:8px;color:#fff;padding:8px 12px;cursor:pointer;font-size:13px;transition:background 0.15s}
+.chat-send-btn:hover{background:var(--red2)}
+/* typing indicator */
+.typing{align-self:flex-start}
+.typing-bubble{display:flex;align-items:center;gap:3px;padding:9px 13px;background:rgba(255,255,255,0.06);border-radius:12px;border-bottom-left-radius:3px}
+.typing-dot{width:5px;height:5px;border-radius:50%;background:var(--txt3);animation:tdot 1.2s ease infinite}
+.typing-dot:nth-child(2){animation-delay:0.2s}.typing-dot:nth-child(3){animation-delay:0.4s}
+@keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:0.5}30%{transform:translateY(-4px);opacity:1}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .hero-inner,.feat-grid{grid-template-columns:1fr}
+  .hero-mockup{display:none}
+  .steps-grid,.pricing-grid,.testi-grid{grid-template-columns:1fr}
+  .motive-strip-inner{grid-template-columns:1fr}
+  .strip-item{border-right:none;border-bottom:1px solid var(--border);padding:18px 22px}
+  .strip-item:last-child{border-bottom:none}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .nav-links,.nav-actions{display:none}
+  .hamburger{display:flex}
+  .chat-widget{width:calc(100vw - 40px);right:20px}
+}
+@media(max-width:600px){
+  .hero{padding:90px 16px 60px}
+  .how,.pricing,.testimonios,.faq,.cta-final{padding:70px 16px}
+  .features{padding:70px 16px}
+  .hero-stats{gap:14px}.stat-num{font-size:22px}
+  .footer-top{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <div class="nav-logo-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <span class="nav-brand">PIERDE EL QUE SE RINDE</span>
+    </div>
+    <div class="nav-links">
+      <a href="#como-funciona">Cómo funciona</a>
+            <a href="#testimonios">Testimonios</a>
+      <a href="#faq">FAQ</a>
+      <a href="#" onclick="toggleSupportMenu();return false">Soporte</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="openModal('login')">Iniciar sesión</button>
+      <button class="btn-red" onclick="openModal('login')"><i class="fa-solid fa-rocket" style="margin-right:6px"></i>Acceder</button>
+    </div>
+    <button class="hamburger" onclick="toggleMobileNav()"><i class="fa-solid fa-bars"></i></button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#como-funciona" onclick="toggleMobileNav()">Cómo funciona</a>
+        <a href="#testimonios" onclick="toggleMobileNav()">Testimonios</a>
+    <a href="#faq" onclick="toggleMobileNav()">FAQ</a>
+    <button class="btn-ghost" onclick="openModal('login');toggleMobileNav()" style="text-align:center;margin-top:4px">Iniciar sesión</button>
+    <button class="btn-red" onclick="openModal('register');toggleMobileNav()" style="margin-top:6px;padding:10px;border-radius:var(--rs)">Acceder</button>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>💪 El que no se rinde, gana.</span>
+    <span>🔥 Cada pérdida es una lección, no el final.</span>
+    <span>🚀 Los grandes traders caen y vuelven a levantarse.</span>
+    <span>⚡ La disciplina separa a los ganadores.</span>
+    <span>🏆 Un día más operando es un día más aprendiendo.</span>
+    <span>💡 El fracaso es el primer paso hacia el éxito.</span>
+    <span>💪 El que no se rinde, gana.</span>
+    <span>🔥 Cada pérdida es una lección, no el final.</span>
+    <span>🚀 Los grandes traders caen y vuelven a levantarse.</span>
+    <span>⚡ La disciplina separa a los ganadores.</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge"><div class="live-dot"></div>Más de 200 traders que no se rindieron</div>
+      <h1 class="hero-title">
+        PIERDE EL QUE<br>SE RINDE<br>
+        <span class="hero-title-red">no el que sigue intentando.</span>
+      </h1>
+      <p class="hero-sub">El bloqueador automático #1 para cuentas FundingPips, FTMO y más. Cuando llegas al límite, cerramos todo y bloqueamos tu acceso por 5 horas en todos tus dispositivos.</p>
+      <div class="hero-quote">
+        <i class="fa-solid fa-quote-left"></i>
+        <span>"No fracasas cuando pierdes una operación. Fracasas cuando dejas de intentarlo."</span>
+      </div>
+      <div class="hero-ctas">
+        <button class="btn-hero-red" onclick="openModal('login')"><i class="fa-solid fa-rocket"></i> Acceder al dashboard</button>
+        <button class="btn-hero-ghost" onclick="document.getElementById('como-funciona').scrollIntoView({behavior:'smooth'})"><i class="fa-solid fa-play"></i> Ver cómo funciona</button>
+      </div>
+      <div class="hero-stats">
+        <div><span class="stat-num">200+</span><span class="stat-lbl">Traders activos</span></div>
+        <div class="stat-div"></div>
+        <div><span class="stat-num">$2.4M</span><span class="stat-lbl">En cuentas protegidas</span></div>
+        <div class="stat-div"></div>
+        <div><span class="stat-num">98%</span><span class="stat-lbl">Cuentas salvadas</span></div>
+      </div>
+    </div>
+    <div class="hero-mockup">
+      <div class="mockup">
+        <div class="mockup-bar"><span></span><span></span><span></span></div>
+        <div class="mockup-body">
+          <div class="m-label">Riesgo diario consumido</div>
+          <div class="m-track"><div class="m-fill" id="m-fill"></div></div>
+          <div class="m-stats">
+            <div class="m-stat"><span class="m-stat-l">Balance</span><span class="m-stat-v">$10,000</span></div>
+            <div class="m-stat"><span class="m-stat-l">P&L hoy</span><span class="m-stat-v r" id="m-pnl">-$0</span></div>
+            <div class="m-stat"><span class="m-stat-l">Límite</span><span class="m-stat-v r">$100</span></div>
+          </div>
+          <div class="m-alert" id="m-alert"><i class="fa-solid fa-shield-halved"></i><span>Cuenta bloqueada · 04:23:11 restantes</span></div>
+          <div class="m-kpis">
+            <div class="m-kpi"><div class="m-kpi-icon g"><i class="fa-solid fa-wallet"></i></div><div><span class="m-kpi-lbl">Equity</span><span class="m-kpi-val g" id="m-eq">$10,000</span></div></div>
+            <div class="m-kpi"><div class="m-kpi-icon r"><i class="fa-solid fa-shield-halved"></i></div><div><span class="m-kpi-lbl">Estado</span><span class="m-kpi-val g" id="m-status">Activa</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIRMS -->
+<section class="firms">
+  <div class="firms-inner">
+    <p class="firms-label">Compatible con:</p>
+    <div class="firms-list">
+      <span>FundingPips</span><span>FTMO</span><span>The5%ers</span>
+      <span>MyFundedFX</span><span>Apex Trader</span><span>E8 Markets</span>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE BANNER -->
+<section class="quote-banner">
+  <div class="quote-inner">
+    <span class="quote-fire">🔥</span>
+    <p class="quote-text">"La diferencia entre un trader exitoso y uno que se rinde es simple: <span>el exitoso se cayó una vez más, y se levantó dos veces más.</span>"</p>
+    <p class="quote-attr">— Esa es la filosofía que te protegemos a vivir cada día.</p>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="how" id="como-funciona">
+  <div class="section-inner">
+    <div style="text-align:center">
+      <div class="section-tag"><i class="fa-solid fa-bolt"></i> Cómo funciona</div>
+      <h2 class="section-title">Tres pasos para proteger<br>tu capital — y tu mentalidad</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon g"><i class="fa-solid fa-plug"></i></div>
+        <h3>Conecta tu cuenta MT5</h3>
+        <p>Vincula tu cuenta de FundingPips, FTMO o cualquier prop firm vía MetaApi en menos de 3 minutos. <em>"El primer paso siempre es el más difícil. Dalo."</em></p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon a"><i class="fa-solid fa-sliders"></i></div>
+        <h3>Configura tu límite</h3>
+        <p>Define tu pérdida máxima diaria. Recomendamos 1% para cuentas fondeadas. <em>"Un trader disciplinado protege su capital como un guerrero protege su posición."</em></p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon r"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Opera con tranquilidad</h3>
+        <p>Al tocar el límite, cerramos todas tus posiciones y bloqueamos tu acceso 5 horas. Sin excepciones. <em>"Los límites no te frenan. Te salvan."</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="section-inner">
+    <div class="feat-grid">
+      <div class="feat-text">
+        <div class="section-tag"><i class="fa-solid fa-star"></i> Características</div>
+        <h2 class="section-title left">Diseñado para traders<br>que no se rinden<br>ante el mercado</h2>
+        <div class="feat-list">
+          <div class="feat-item"><div class="feat-icon g"><i class="fa-solid fa-lock"></i></div><div><strong>Bloqueo real de 5 horas</strong><p>No es solo visual. Bloquea desde el servidor — no puedes manipularlo desde laptop, celular ni tablet. Porque tú lo pediste.</p></div></div>
+          <div class="feat-item"><div class="feat-icon b"><i class="fa-solid fa-mobile-screen"></i></div><div><strong>Multi-dispositivo simultáneo</strong><p>Un solo bloqueo aplica en todos tus dispositivos al mismo tiempo. Sin escapatoria. Sin excusas.</p></div></div>
+          <div class="feat-item"><div class="feat-icon a"><i class="fa-solid fa-calendar-days"></i></div><div><strong>Historial con calendario visual</strong><p>Ve tu P&L día a día en un calendario. Cada cuadro rojo es una lección. Cada verde, una victoria que te pertenece.</p></div></div>
+          <div class="feat-item"><div class="feat-icon r"><i class="fa-solid fa-bell"></i></div><div><strong>Alertas inteligentes en tiempo real</strong><p>Notificaciones al 50%, 75% y 100% del límite. Porque el trader inteligente actúa antes de que sea tarde.</p></div></div>
+        </div>
+      </div>
+      <div class="feat-visual">
+        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&q=80" alt="Dashboard de trading">
+        <div class="feat-visual-badge"><i class="fa-solid fa-shield-halved"></i> Protección activa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOTIVE STRIP -->
+<div class="motive-strip">
+  <div class="motive-strip-inner">
+    <div class="strip-item"><i class="fa-solid fa-bolt"></i><span>"Cada día que operas con disciplina es una victoria."</span></div>
+    <div class="strip-item"><i class="fa-solid fa-brain"></i><span>"Tu mayor enemigo en el trading eres tú mismo. Nosotros te ayudamos a controlarte."</span></div>
+    <div class="strip-item"><i class="fa-solid fa-trophy"></i><span>"Los campeones no nacen con suerte. Se forjan con consistencia."</span></div>
+  </div>
+</div>
+
+
+
+<!-- TESTIMONIALS -->
+<section class="testimonios" id="testimonios">
+  <div class="section-inner">
+    <div style="text-align:center">
+      <div class="section-tag"><i class="fa-solid fa-users"></i> Testimonios</div>
+      <h2 class="section-title">Traders que no se rindieron</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Perdí mi primera cuenta fondeada por operar de más después de una mala racha. Con esto eso ya no puede pasar. El bloqueo es real. Ahora llevo 3 meses en verde."</p>
+        <div class="testi-author"><div class="testi-avatar">C</div><div><strong>Carlos M.</strong><span>FTMO · $25K</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Lo que más me gusta es que no me puedo hacer trampa a mí misma. Ni desde el celular ni desde la laptop. Empecé con el plan gratis y ya subí al Pro. ¡Vale cada peso!"</p>
+        <div class="testi-author"><div class="testi-avatar">A</div><div><strong>Ana P.</strong><span>FundingPips · $10K</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"$5.99 al mes es lo mejor que he invertido en mi trading. Me ha salvado la cuenta por lo menos 3 veces este mes. Los que se rinden nunca sabrán lo que es ganar."</p>
+        <div class="testi-author"><div class="testi-avatar">R</div><div><strong>Roberto L.</strong><span>The5%ers · $50K</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="section-inner">
+    <div style="text-align:center">
+      <div class="section-tag"><i class="fa-solid fa-circle-question"></i> Preguntas frecuentes</div>
+      <h2 class="section-title">Lo que más nos preguntan</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>¿Cómo funciona el bloqueo multi-dispositivo?</span><i class="fa-solid fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Cuando tu pérdida diaria llega al límite configurado, nuestro sistema envía una señal de bloqueo al servidor que impide cualquier nueva operación — independientemente del dispositivo que uses. Laptop, celular, tablet: todos quedan bloqueados simultáneamente durante 5 horas.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>¿Es compatible con mi prop firm?</span><i class="fa-solid fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Sí. Somos compatibles con cualquier prop firm que use MetaTrader 5 (MT5) y que pueda conectarse a MetaApi: FundingPips, FTMO, The5%ers, MyFundedFX, Apex Trader, E8 Markets y muchas más.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>¿Qué pasa si se va la luz o el internet?</span><i class="fa-solid fa-chevron-down"></i></div>
+        <div class="faq-a"><p>El monitoreo se realiza desde nuestros servidores en la nube, no desde tu computadora. Si pierdes conexión, el sistema sigue activo. Si el servidor también cae momentáneamente, las posiciones siguen abiertas hasta que se restablezca — por eso no dependemos de tu dispositivo local.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>¿Cómo activo mi plan después de pagar?</span><i class="fa-solid fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Después de realizar tu pago, envía tu comprobante por WhatsApp (+51 933 063 131) o por email. En minutos verificamos tu pago y activamos tu plan. También puedes usar el formulario de voucher dentro de la sección de pagos.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>¿Puedo cancelar en cualquier momento?</span><i class="fa-solid fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Sí, sin contratos ni penalizaciones. Puedes cancelar cuando quieras escribiéndonos por WhatsApp o email. No hay compromisos de permanencia. Creemos que si no te ayudamos, no mereces pagar.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="cta-inner">
+    <span class="cta-fire">🔥</span>
+    <h2 class="cta-title">¿Listo para demostrar<br>que no <span>te rindes</span>?</h2>
+    <p class="cta-sub">Únete a más de 200 traders que ya protegen su capital — y su mentalidad.</p>
+    <button class="btn-hero-red" onclick="openModal('login')"><i class="fa-solid fa-rocket"></i> Acceder al dashboard</button>
+    
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <span class="footer-logo-text">PIERDE EL QUE SE RINDE</span>
+        </div>
+        <p>El bloqueador automático #1 para traders con cuentas fondeadas. Protege tu capital, tu mentalidad y tu carrera.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Producto</div>
+        <div class="footer-col-links">
+          <a href="#como-funciona">Cómo funciona</a>
+                    <a href="dashboard/index.html">Dashboard</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Soporte</div>
+        <div class="footer-col-links">
+          <a href="https://wa.me/51933063131" target="_blank"><i class="fa-brands fa-whatsapp" style="margin-right:6px"></i>WhatsApp</a>
+          <a href="mailto:maycol2718@gmail.com"><i class="fa-solid fa-envelope" style="margin-right:6px"></i>Email</a>
+          <a href="#" onclick="toggleChat();return false"><i class="fa-solid fa-comment-dots" style="margin-right:6px"></i>Chat en línea</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <div class="footer-col-links">
+          <a href="#">Términos de uso</a>
+          <a href="#">Política de privacidad</a>
+          <a href="#">Política de reembolso</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Pierde El Que Se Rinde. Todos los derechos reservados.</p>
+      <p class="footer-motive">"No el que sigue intentando."</p>
+    </div>
+  </div>
+</footer>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeAllModals()"></div>
+
+<!-- AUTH MODAL -->
+<div class="modal" id="modal-auth">
+  <button class="modal-close" onclick="closeAllModals()"><i class="fa-solid fa-xmark"></i></button>
+
+  <!-- LOGIN -->
+  <div class="modal-panel" id="panel-login">
+    <div class="modal-logo"><i class="fa-solid fa-shield-halved"></i></div>
+    <h2 class="modal-title">Bienvenido de vuelta</h2>
+    <p class="modal-sub">El que regresa, nunca se rindió.</p>
+    <div class="form-group"><label class="form-label">Correo electrónico</label><input type="email" class="form-input" placeholder="tu@email.com" id="login-email"></div>
+    <div class="form-group"><label class="form-label">Contraseña</label>
+      <div class="input-wrap"><input type="password" class="form-input" placeholder="••••••••" id="login-pass"><button class="eye-btn" onclick="toggleEye('login-pass')"><i class="fa-solid fa-eye"></i></button></div>
+    </div>
+    <div class="forgot-link"><a onclick="openModal('forgot')">¿Olvidaste tu contraseña?</a></div>
+    <button class="btn-modal-red" onclick="handleLogin()" id="login-btn"><span id="login-btn-txt">Iniciar sesión</span><i class="fa-solid fa-arrow-right"></i></button>
+    <div class="modal-divider"><span>o</span></div>
+    <button class="btn-google" onclick="handleGoogle()"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continuar con Google</button>
+    
+  </div>
+
+  <!-- FORGOT -->
+  <div class="modal-panel hidden" id="panel-forgot">
+    <div class="modal-logo"><i class="fa-solid fa-key"></i></div>
+    <h2 class="modal-title">Recuperar contraseña</h2>
+    <p class="modal-sub">Te enviaremos un enlace a tu correo</p>
+    <div class="form-group"><label class="form-label">Correo electrónico</label><input type="email" class="form-input" placeholder="tu@email.com"></div>
+    <button class="btn-modal-red">Enviar enlace <i class="fa-solid fa-arrow-right"></i></button>
+    <p class="modal-switch"><a onclick="openModal('login')">← Volver al login</a></p>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="modal-panel hidden" id="panel-success">
+    <div class="success-icon">✅</div>
+    <h2 class="modal-title" style="text-align:center">¡Cuenta creada!</h2>
+    <p class="modal-sub">¡Bienvenido al equipo de los que no se rinden! Redirigiendo al dashboard…</p>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+</div>
+
+<!-- SUPPORT FAB -->
+<div class="support-fab-wrap">
+  <div class="support-menu" id="support-menu">
+    <a href="https://wa.me/51933063131?text=Hola%2C%20necesito%20soporte." target="_blank" class="sup-item sup-wa"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp · Soporte inmediato</span></a>
+    <a href="mailto:maycol2718@gmail.com?subject=Soporte%20-%20Pierde%20El%20Que%20Se%20Rinde" class="sup-item sup-email"><i class="fa-solid fa-envelope"></i><span>Enviar email</span></a>
+    <button class="sup-item sup-chat" onclick="toggleChat()"><i class="fa-solid fa-comment-dots"></i><span>Chat en línea</span></button>
+  </div>
+  <button class="fab-btn" id="fab-btn" onclick="toggleSupportMenu()" title="Soporte"><i class="fa-solid fa-headset" id="fab-icon"></i></button>
+</div>
+
+<!-- CHAT WIDGET -->
+<div class="chat-widget" id="chat-widget">
+  <div class="chat-head">
+    <div class="chat-head-info">
+      <div class="chat-avatar"><i class="fa-solid fa-shield-halved"></i></div>
+      <div><strong>Soporte PEQSR</strong><div class="chat-status"><div class="live-dot"></div>En línea</div></div>
+    </div>
+    <button class="chat-close-btn" onclick="toggleChat()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="chat-msgs" id="chat-msgs">
+    <div class="msg-bot"><div class="bubble">👋 ¡Hola! Soy el asistente de soporte. ¿En qué te puedo ayudar hoy?</div></div>
+    <div class="quick-replies" id="qr-area">
+      <button class="qr-btn" onclick="qr('¿Cómo conecto mi cuenta MT5?')">¿Cómo conecto MT5?</button>
+      <button class="qr-btn" onclick="qr('¿Cómo realizo el pago?')">¿Cómo pago?</button>
+      <button class="qr-btn" onclick="qr('Tengo un problema con mi cuenta')">Tengo un problema</button>
+      <button class="qr-btn" onclick="qr('¿Cuáles son los planes?')">Ver planes</button>
+    </div>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chat-in" class="chat-input" placeholder="Escribe tu mensaje..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send-btn" onclick="sendChat()"><i class="fa-solid fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<script>
+// ── HERO CANVAS ──
+(function(){
+  const c=document.getElementById('hero-canvas');if(!c)return;
+  const ctx=c.getContext('2d');
+  function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight}
+  resize();window.addEventListener('resize',resize);
+  const pts=Array.from({length:80},()=>({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*1.5+.3}));
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>c.width)p.vx*=-1;if(p.y<0||p.y>c.height)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(220,38,38,0.28)';ctx.fill();});
+    requestAnimationFrame(draw);
+  }draw();
+})();
+
+// ── MOCKUP ANIMATION ──
+let mLoss=0,mDir=1;
+setInterval(()=>{
+  mLoss+=mDir*(Math.random()*3+0.8);
+  if(mLoss>=100){mLoss=100;mDir=-1;document.getElementById('m-alert').classList.add('show');document.getElementById('m-status').textContent='Bloqueada';document.getElementById('m-status').className='m-kpi-val r';}
+  if(mLoss<=0){mLoss=0;mDir=1;document.getElementById('m-alert').classList.remove('show');document.getElementById('m-status').textContent='Activa';document.getElementById('m-status').className='m-kpi-val g';}
+  document.getElementById('m-fill').style.width=mLoss+'%';
+  document.getElementById('m-pnl').textContent='-$'+Math.round(mLoss);
+  document.getElementById('m-eq').textContent='$'+(10000-Math.round(mLoss)).toLocaleString();
+},130);
+
+// ── NAV ──
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>30));
+function toggleMobileNav(){document.getElementById('mobile-nav').classList.toggle('open')}
+
+// ── SOL PRICES ──
+(async()=>{
+  try{
+    const r=await fetch('https://api.exchangerate-api.com/v4/latest/USD');
+    const d=await r.json();const rate=d.rates.PEN;
+    document.querySelectorAll('.sol-starter').forEach(e=>e.textContent=(5.99*rate).toFixed(2));
+    document.querySelectorAll('.sol-pro').forEach(e=>e.textContent=(12.99*rate).toFixed(2));
+  }catch{
+    document.querySelectorAll('.sol-starter').forEach(e=>e.textContent='22.90');
+    document.querySelectorAll('.sol-pro').forEach(e=>e.textContent='49.70');
+  }
+})();
+
+// ── FAQ ──
+function toggleFaq(btn){const item=btn.closest('.faq-item');item.classList.toggle('open')}
+
+// ── MODAL SYSTEM ──
+const overlay=document.getElementById('overlay');
+function showOverlay(){overlay.classList.add('show');document.body.style.overflow='hidden'}
+function hideOverlay(){overlay.classList.remove('show');document.body.style.overflow=''}
+
+function openModal(name){
+  closeAllModals();
+  const auth=document.getElementById('modal-auth');
+  document.querySelectorAll('#modal-auth .modal-panel').forEach(p=>p.classList.add('hidden'));
+  const panel=document.getElementById('panel-'+name);
+  if(panel){panel.classList.remove('hidden');auth.classList.add('open');showOverlay();}
+}
+
+function closeAllModals(){
+  document.getElementById('modal-auth').classList.remove('open');
+  document.getElementById('pay-modal').classList.remove('open');
+  document.getElementById('voucher-modal').classList.remove('open');
+  hideOverlay();
+}
+
+// ── AUTH ──
+function toggleEye(id){const e=document.getElementById(id);e.type=e.type==='password'?'text':'password'}
+
+function handleLogin(){
+  const email=document.getElementById('login-email').value.trim().toLowerCase();
+  const pass=document.getElementById('login-pass').value;
+  if(!email||!pass){showToast('Ingresa tu correo y contraseña.','error');return}
+  const btn=document.getElementById('login-btn-txt');btn.textContent='Verificando…';
+  setTimeout(()=>{
+    if((email==='maycol2718@gmail.com'||email==='maycol')&&pass==='trading2025'){
+      localStorage.setItem('peqsr_user',JSON.stringify({name:'Maycol',email:'maycol2718@gmail.com',plan:'pro'}));
+      window.location.href='dashboard/index.html';
+    } else {
+      btn.textContent='Iniciar sesión';
+      showToast('Correo o contraseña incorrectos.','error');
+    }
+  },900);
+}
+
+function handleGoogle(){showToast('Usa tu correo y contraseña directamente.','info')}
+
+// ── TOAST ──
+function showToast(msg,type='info'){
+  const t=document.createElement('div');
+  const col=type==='error'?'#dc2626':type==='success'?'#16a34a':'#2563eb';
+  t.style.cssText=`position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:${col};color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:600;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.4);animation:fadeIn 0.2s ease;white-space:nowrap`;
+  t.textContent=msg;document.body.appendChild(t);
+  setTimeout(()=>t.remove(),3500);
+}
+
+// ── COPY ──
+function copy(text){
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn=event.target.closest('button');if(!btn)return;
+    const orig=btn.innerHTML;btn.innerHTML='<i class="fa-solid fa-check"></i>';
+    btn.style.background='#22c55e';btn.style.color='#fff';
+    setTimeout(()=>{btn.innerHTML=orig;btn.style.background='';btn.style.color='';},1500);
+  });
+}
+
+// ── SUPPORT FAB ──
+let menuOpen=false,chatOpen=false;
+function toggleSupportMenu(){
+  menuOpen=!menuOpen;
+  document.getElementById('support-menu').classList.toggle('open',menuOpen);
+  document.getElementById('fab-icon').className=menuOpen?'fa-solid fa-xmark':'fa-solid fa-headset';
+}
+function toggleChat(){
+  chatOpen=!chatOpen;
+  document.getElementById('chat-widget').classList.toggle('open',chatOpen);
+  if(chatOpen&&menuOpen)toggleSupportMenu();
+}
+
+// ── CHAT ──
+const botAnswers={
+  mt5:'Para conectar tu cuenta MT5: Ve al dashboard → "Conexión MT5" → ingresa tu Token de MetaApi y Account ID. Toma menos de 3 minutos. 🚀',
+  pago:'Aceptamos Yape, BCP, USDT TRC20, Binance Pay y Lemon. Haz clic en "Ver métodos de pago" en cualquier plan de la sección de precios. 💳',
+  problema:'Lamentamos el inconveniente 😔 Escríbenos por WhatsApp al +51 933 063 131 o a maycol2718@gmail.com. Te atendemos en minutos.',
+  planes:'Tenemos 3 planes:\n✅ Gratis ($0/mes · 1 cuenta)\n✅ Starter ($5.99/mes · 2–3 cuentas)\n✅ Pro ($12.99/mes · 4–8 cuentas)\n¿Cuál te interesa?',
+};
+function qr(text){addMsg(text,'user');const qrArea=document.getElementById('qr-area');if(qrArea)qrArea.remove();addTyping();setTimeout(()=>{removeTyping();botReply(text);},900)}
+function sendChat(){const i=document.getElementById('chat-in');const t=i.value.trim();if(!t)return;i.value='';addMsg(t,'user');addTyping();setTimeout(()=>{removeTyping();botReply(t);},900)}
+function addMsg(text,type){const msgs=document.getElementById('chat-msgs');msgs.innerHTML+=`<div class="msg-${type}"><div class="bubble">${text}</div></div>`;msgs.scrollTop=msgs.scrollHeight}
+function addTyping(){const msgs=document.getElementById('chat-msgs');msgs.innerHTML+=`<div class="msg-bot typing" id="typing-indicator"><div class="typing-bubble"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>`;msgs.scrollTop=msgs.scrollHeight}
+function removeTyping(){const t=document.getElementById('typing-indicator');if(t)t.remove()}
+function botReply(text){
+  const t=text.toLowerCase();
+  let r='Gracias por escribirnos. Un agente te responderá pronto. También puedes escribirnos al WhatsApp +51 933 063 131 😊';
+  if(t.includes('mt5')||t.includes('conectar')||t.includes('metaapi'))r=botAnswers.mt5;
+  else if(t.includes('pago')||t.includes('pagar')||t.includes('yape')||t.includes('bcp')||t.includes('usdt'))r=botAnswers.pago;
+  else if(t.includes('problema')||t.includes('error')||t.includes('falla')||t.includes('ayuda'))r=botAnswers.problema;
+  else if(t.includes('plan')||t.includes('precio')||t.includes('costo')||t.includes('starter')||t.includes('pro'))r=botAnswers.planes;
+  addMsg(r,'bot');
+}
+</script>
+</body>
+</html>
