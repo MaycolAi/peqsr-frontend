@@ -788,9 +788,8 @@ function openModal(name){
 }
 
 function closeAllModals(){
-  document.getElementById('modal-auth').classList.remove('open');
-  document.getElementById('pay-modal').classList.remove('open');
-  document.getElementById('voucher-modal').classList.remove('open');
+  const auth=document.getElementById('modal-auth');
+  if(auth)auth.classList.remove('open');
   hideOverlay();
 }
 
